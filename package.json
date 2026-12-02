@@ -1,0 +1,1 @@
+{"dependencies":{"@vercel/kv":"^3.0.0"},"description":"粵語填詞王 — 聽旋律揀啱聲調嘅字填詞，免費玩，唔使開帳戶","name":"cantonese-lyrics-king","private":true,"scripts":{"dev":"vercel dev"},"type":"module","version":"1.0.0"}

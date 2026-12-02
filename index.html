@@ -1,0 +1,2054 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>粵語填詞王</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f7f3ea; --bg2:#efe7d6; --card:#fffdf7; --card2:#fdf6e3;
+        --ink:#221d15; --ink2:#5c5342; --line:#ddd2ba;
+        --red:#c8102e; --red-soft:#fbe9ec; --gold:#b8860b; --gold-bg:#f7e8bd;
+        --teal:#0e6b5c; --teal-soft:#e2f2ee; --good:#1e7d46; --bad:#c0392b;
+        --shadow:0 10px 28px rgba(60,45,10,.14);
+        --staff:#8a7c5c;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#171410; --bg2:#100e0b; --card:#221d16; --card2:#2a2317;
+          --ink:#f2ead8; --ink2:#c9bb9e; --line:#453b2a;
+          --red:#ff5d73; --red-soft:#3d1e26; --gold:#e8b64c; --gold-bg:#3a2f14;
+          --teal:#4cc9b0; --teal-soft:#14332c; --good:#5fd68a; --bad:#ff7a6b;
+          --shadow:0 10px 28px rgba(0,0,0,.5); --staff:#a08c62;
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);
+        font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+        min-height:100vh}
+      button{font-family:inherit;cursor:pointer;min-height:44px}
+      .wrap{max-width:880px;margin:0 auto;padding:18px 16px 64px}
+      .hidden{display:none!important}
+
+      /* ---------- Hero ---------- */
+      .hero{padding:14px 2px 6px}
+      .hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(38px,9vw,58px);
+        margin:0;letter-spacing:.04em;line-height:1.1}
+      .hero h1 .king{color:var(--red)}
+      .hero p.lede{margin:10px 0 0;color:var(--ink2);font-size:16px;line-height:1.65;max-width:34em}
+      .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;
+        font-size:14px;font-weight:700}
+      .stat b{color:var(--red);font-size:17px}
+      .rule-note{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:14px;
+        padding:12px 16px;font-size:14.5px;line-height:1.7}
+      .rule-note b{color:var(--teal)}
+
+      /* ---------- Sections ---------- */
+      h2.sec{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;margin:34px 0 6px;letter-spacing:.03em}
+      p.sec-sub{margin:0 0 14px;color:var(--ink2);font-size:14.5px;line-height:1.6}
+
+      .daily{background:var(--ink);color:#f7efdb;border-radius:18px;padding:20px;box-shadow:var(--shadow);
+        display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+      @media (prefers-color-scheme: dark){.daily{background:#2c2517}}
+      .daily .d-tag{font-size:12.5px;font-weight:900;letter-spacing:.22em;color:var(--gold)}
+      .daily h3{font-family:"Noto Serif TC",serif;margin:4px 0 4px;font-size:24px}
+      .daily p{margin:0;font-size:14px;opacity:.85;line-height:1.6}
+      .btn{border:none;border-radius:999px;padding:12px 22px;font-size:15.5px;font-weight:900;
+        background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(200,16,46,.3)}
+      .btn:active{transform:scale(.97)}
+      .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+      .btn.teal{background:var(--teal);box-shadow:0 6px 16px rgba(14,107,92,.3)}
+      .btn.gold{background:var(--gold);color:#221a05;box-shadow:none}
+      .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+      .btn.small{padding:9px 16px;font-size:14px;min-height:40px}
+
+      /* ---------- Level map ---------- */
+      .levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+      .lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+        text-align:left;width:100%;box-shadow:0 3px 10px rgba(60,45,10,.06);color:var(--ink)}
+      .lv:active{transform:scale(.98)}
+      .lv .lv-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .lv .lv-no{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--gold)}
+      .lv .stars{color:var(--gold);font-size:15px;letter-spacing:2px}
+      .lv .stars .off{opacity:.25}
+      .lv h3{font-family:"Noto Serif TC",serif;margin:8px 0 2px;font-size:20px}
+      .lv .song{font-size:13.5px;color:var(--red);font-weight:700}
+      .lv p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.55}
+      .lv .focus{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+      .chip{font-size:12px;font-weight:700;background:var(--teal-soft);color:var(--teal);
+        border-radius:999px;padding:3px 10px}
+      .lv.locked{opacity:.55}
+      .lv .lockmsg{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+
+      .challenge{background:var(--red-soft);border:1px solid var(--line);border-radius:18px;padding:20px;
+        display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+      .challenge h3{font-family:"Noto Serif TC",serif;margin:0 0 4px;font-size:22px}
+      .challenge p{margin:0;font-size:14px;color:var(--ink2);line-height:1.6;max-width:32em}
+
+      /* ---------- Tone classroom ---------- */
+      .tones{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+      .tone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;
+        text-align:center;color:var(--ink);width:100%}
+      .tone:active{transform:scale(.97)}
+      .tone .t-char{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;line-height:1.1}
+      .tone .t-name{font-size:13px;font-weight:900;margin-top:2px}
+      .tone .t-jyut{font-size:12.5px;color:var(--ink2)}
+      .tone svg{margin-top:6px}
+      .tone-note{font-size:14px;color:var(--ink2);line-height:1.7;margin-top:12px}
+      .tone-note b{color:var(--ink)}
+
+      /* ---------- Game view ---------- */
+      .game-head{display:flex;align-items:flex-start;gap:10px;margin-top:6px}
+      .backbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;
+        padding:9px 16px;font-weight:900;font-size:14px;min-height:40px;flex:none}
+      .game-head h2{font-family:"Noto Serif TC",serif;margin:0;font-size:26px;line-height:1.25}
+      .game-head .song{color:var(--red);font-weight:700;font-size:14.5px;margin-top:2px}
+      .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;
+        margin-top:16px;box-shadow:0 3px 12px rgba(60,45,10,.06)}
+      .panel h3{margin:0 0 4px;font-size:16px;font-weight:900}
+      .panel .hint{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:0 0 10px}
+      .playrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .staffbox{background:var(--card2);border-radius:12px;padding:8px 6px 2px;overflow:hidden}
+      .lyric{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+      .slot{width:52px;height:64px;border-radius:12px;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:1px;background:var(--card2);border:1.5px solid var(--line);position:relative}
+      .slot .c{font-family:"Noto Serif TC",serif;font-size:27px;font-weight:900;line-height:1.05}
+      .slot .j{font-size:10.5px;color:var(--ink2)}
+      .slot.blank{cursor:pointer;border-style:dashed;border-color:var(--gold);background:var(--gold-bg)}
+      .slot.blank .c{color:var(--gold)}
+      .slot.blank.filled{border-style:solid;background:var(--card);border-color:var(--teal)}
+      .slot.blank.filled .c{color:var(--ink)}
+      .slot.sel{outline:3px solid var(--red);outline-offset:1px}
+      .slot.right{border-color:var(--good);background:var(--teal-soft)}
+      .slot.wrong{border-color:var(--bad);background:var(--red-soft)}
+      .slot .mark{position:absolute;top:2px;right:6px;font-size:13px;font-weight:900}
+      .slot.right .mark{color:var(--good)} .slot.wrong .mark{color:var(--bad)}
+      .punct{align-self:center;font-size:22px;font-weight:900;color:var(--ink2);padding:0 1px}
+
+      .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:6px}
+      .opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 8px 10px;
+        text-align:center;color:var(--ink);width:100%}
+      .opt:active{transform:scale(.97)}
+      .opt .oc{font-family:"Noto Serif TC",serif;font-size:32px;font-weight:900;line-height:1.1}
+      .opt .oj{font-size:13px;color:var(--ink2);margin-top:2px}
+      .opt .ot{display:inline-block;margin-top:6px;font-size:12px;font-weight:900;border-radius:999px;
+        padding:2px 10px;background:var(--teal-soft);color:var(--teal)}
+      .opt.picked{border-color:var(--red);background:var(--red-soft)}
+      .opt .hear{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--gold);background:none;border:none;
+        min-height:36px;padding:4px 8px;text-decoration:underline}
+      .feedback{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.75;display:none}
+      .feedback.show{display:block}
+      .feedback.good{background:var(--teal-soft)}
+      .feedback.bad{background:var(--red-soft)}
+      .feedback b.t{font-size:15.5px}
+      .result{text-align:center;padding:8px 0 2px}
+      .result .bigstars{font-size:40px;color:var(--gold);letter-spacing:6px}
+      .result .bigstars .off{opacity:.22}
+      .result h3{font-family:"Noto Serif TC",serif;font-size:24px;margin:6px 0 4px}
+      .result p{color:var(--ink2);font-size:14.5px;line-height:1.65;margin:0 0 14px}
+      .btnrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+
+      /* ---------- Challenge ---------- */
+      .ch-hud{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+      .ch-q{font-family:"Noto Serif TC",serif;font-size:21px;line-height:1.9;text-align:center;margin:10px 0 2px}
+      .ch-q .blankchar{display:inline-block;min-width:34px;border-bottom:3px solid var(--red);color:var(--red);font-weight:900}
+      .ch-contour{text-align:center}
+      .flash{font-weight:900;font-size:16px;min-height:26px;text-align:center;margin-top:8px}
+      .flash.ok{color:var(--good)} .flash.no{color:var(--bad)}
+
+      /* ---------- Profile / XP ---------- */
+      .profile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;
+        margin-top:16px;box-shadow:0 3px 12px rgba(60,45,10,.06)}
+      .profile .p-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+      .profile .rank{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900}
+      .profile .rank small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:12.5px;
+        font-weight:900;letter-spacing:.18em;color:var(--gold)}
+      .xpbar{height:12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);
+        overflow:hidden;margin-top:12px}
+      .xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));
+        border-radius:999px;transition:width .5s ease}
+      .xp-note{font-size:13px;color:var(--ink2);margin-top:6px}
+      .p-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+      /* ---------- Daily tasks ---------- */
+      .tasks{display:grid;gap:10px}
+      .task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+        display:flex;align-items:center;gap:12px}
+      .task .t-ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gold-bg);
+        color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
+      .task.done .t-ic{background:var(--teal);color:#fff}
+      .task .t-body{flex:1;min-width:0}
+      .task .t-name{font-weight:900;font-size:15px}
+      .task .t-prog{font-size:12.5px;color:var(--ink2);margin-top:1px}
+      .task .t-xp{flex:none;font-size:12.5px;font-weight:900;color:var(--gold)}
+      .task.done .t-name{color:var(--teal)}
+      .task-bonus{font-size:13.5px;color:var(--ink2);margin-top:10px}
+      .task-bonus b{color:var(--gold)}
+
+      /* ---------- Badges ---------- */
+      .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+      .badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
+      .badge .b-ic{font-size:30px;line-height:1.1;color:var(--gold)}
+      .badge .b-name{font-weight:900;font-size:14.5px;margin-top:4px}
+      .badge .b-desc{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.5}
+      .badge.locked{opacity:.45}
+      .badge.locked .b-ic{color:var(--ink2)}
+
+      /* ---------- Versus ---------- */
+      .v-players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+      .v-card{border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);text-align:center}
+      .v-card .v-name{font-weight:900;font-size:16px}
+      .v-card .v-score{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;line-height:1.15}
+      .v-card.p1 .v-name{color:var(--red)} .v-card.p2 .v-name{color:var(--teal)}
+      .v-card.turn{border-color:var(--gold);background:var(--gold-bg)}
+      .v-turn{text-align:center;font-weight:900;font-size:16px;margin-top:12px}
+      .v-turn .p1{color:var(--red)} .v-turn .p2{color:var(--teal)}
+
+      /* ---------- Collection ---------- */
+      .colset{margin-top:18px}
+      .colset h3{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 4px}
+      .colset .cs-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+      .colset .cs-sub b{color:var(--gold)}
+      .songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+      .song-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+      .song-card .s-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px}
+      .song-card .s-lyric{font-size:14.5px;line-height:1.8;margin-top:4px}
+      .song-card .s-from{font-size:12px;color:var(--ink2);margin-top:4px}
+      .song-card.locked{opacity:.55}
+      .song-card.locked .s-lyric{color:var(--ink2)}
+      footer{margin-top:44px;font-size:12.5px;color:var(--ink2);line-height:1.7;text-align:center}
+      @media (max-width:430px){ .slot{width:46px;height:58px} .slot .c{font-size:24px} }
+
+      /* ================= 舞台主題（霓虹 / 黑膠 / KTV） ================= */
+      .stage{position:relative;border-radius:22px;padding:30px 20px 20px;margin-top:8px;overflow:hidden;
+        color:#f7efdb;
+        background:
+          radial-gradient(620px 250px at 15% -50px, rgba(255,77,109,.30), transparent 62%),
+          radial-gradient(720px 270px at 88% -70px, rgba(232,182,76,.24), transparent 62%),
+          radial-gradient(500px 300px at 50% 130%, rgba(76,201,176,.14), transparent 65%),
+          linear-gradient(180deg,#1e1420,#120d15 72%);
+        box-shadow:0 20px 44px rgba(24,8,22,.38), inset 0 0 0 1px rgba(255,215,106,.22)}
+      .stage::before{content:"";position:absolute;top:11px;left:16px;right:16px;height:10px;pointer-events:none;
+        background-image:radial-gradient(circle at 5px 5px,#ffd76a 3.2px,rgba(255,215,106,.28) 5px,transparent 6.5px);
+        background-size:28px 10px;background-repeat:repeat-x;
+        filter:drop-shadow(0 0 6px rgba(255,183,46,.85));animation:bulbTwinkle 1.15s steps(2,jump-none) infinite}
+      @keyframes bulbTwinkle{0%{opacity:1}50%{opacity:.4}}
+      .stage h1{color:#fff7ea;text-shadow:0 0 6px rgba(255,214,120,.5),0 0 26px rgba(255,120,60,.32)}
+      .stage h1 .king{color:#ff5d73;
+        text-shadow:0 0 6px rgba(255,93,115,.95),0 0 20px rgba(255,46,77,.8),0 0 46px rgba(255,46,77,.5);
+        animation:neonFlicker 4.6s linear infinite}
+      @keyframes neonFlicker{0%,100%{opacity:1}90%{opacity:1}91%{opacity:.5}92%{opacity:1}95%{opacity:.65}96%{opacity:1}}
+      .stage p.lede{color:#e9ddc4}
+      .stage .stat{background:rgba(255,247,234,.07);border-color:rgba(255,215,106,.35);color:#f7efdb}
+      .stage .stat b{color:#ffd76a}
+      .stage .rule-note{background:rgba(255,247,234,.06);border-color:rgba(255,215,106,.30);color:#f2ead8}
+      .stage .rule-note b{color:#5fe3c8}
+      .stage .btn.ghost{color:#f7efdb;border-color:rgba(247,239,219,.45)}
+      .save-note{font-size:13px;color:var(--ink2)}
+      .stage .save-note{color:#cdbfa3}
+      .vinyl{position:absolute;right:20px;top:38px;width:106px;height:106px;border-radius:50%;pointer-events:none;
+        background:repeating-radial-gradient(circle at 50% 50%,#0b0b0d 0 2px,#1d1d21 2px 4px);
+        box-shadow:0 12px 26px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.07);
+        animation:vinylSpin 7s linear infinite}
+      .vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;
+        background:conic-gradient(from 210deg,transparent 0deg,rgba(255,255,255,.16) 18deg,transparent 44deg,transparent 180deg,rgba(255,255,255,.11) 202deg,transparent 228deg)}
+      .vinyl-label{position:absolute;inset:32px;border-radius:50%;
+        background:radial-gradient(circle,#ff5d73,#c8102e 72%);box-shadow:inset 0 0 0 3px rgba(255,215,106,.65)}
+      .vinyl-label::after{content:"";position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);
+        width:8px;height:8px;border-radius:50%;background:#f7efdb}
+      @keyframes vinylSpin{to{transform:rotate(360deg)}}
+      @media (max-width:560px){
+        .vinyl{width:72px;height:72px;right:12px;top:44px}
+        .vinyl-label{inset:22px}
+        .stage h1{padding-right:78px}
+      }
+      .daily{box-shadow:0 0 0 1px rgba(232,182,76,.35),0 14px 34px rgba(30,10,20,.35),0 0 28px rgba(255,46,77,.16)}
+      .daily .d-tag{text-shadow:0 0 10px rgba(232,182,76,.85)}
+
+      /* ---------- KTV 屏幕：旋律波形 ---------- */
+      .staffbox,.ch-contour{background:linear-gradient(180deg,#141b2e,#0a0f1c);
+        border:1px solid #2b3a5c;box-shadow:inset 0 0 26px rgba(70,110,255,.13),0 4px 14px rgba(8,8,28,.20)}
+      .ch-contour{border-radius:12px;padding:10px 4px 4px;max-width:320px;margin:0 auto}
+      .staff-path{stroke-dasharray:100;stroke-dashoffset:100;animation:staffDraw .9s ease forwards}
+      @keyframes staffDraw{to{stroke-dashoffset:0}}
+      .note-dot{transform-box:fill-box;transform-origin:center;transition:transform .18s ease;
+        animation:dotIn .35s ease backwards}
+      @keyframes dotIn{from{transform:scale(0)}to{transform:scale(1)}}
+      .note-dot.pulse{transform:scale(1.7)}
+      .slot{transition:transform .18s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease}
+      .slot.ktv-on{background:linear-gradient(180deg,#ffeaa9,#ffd76a);border-color:var(--gold);
+        transform:translateY(-4px) scale(1.07);box-shadow:0 10px 20px rgba(232,182,76,.5)}
+      .slot.ktv-on .c{color:#7a4d00}
+      .slot.ktv-on .j{color:#8a6a1d}
+
+      /* ---------- 粒子畫布 / 升呢彈出 ---------- */
+      #fx-canvas{position:fixed;inset:0;z-index:55;pointer-events:none}
+      #rankup{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:60;
+        pointer-events:none;opacity:0;transition:opacity .3s ease}
+      #rankup.show{opacity:1}
+      #rankup .ru-card{background:linear-gradient(180deg,#261527,#150d18);color:#f7efdb;text-align:center;
+        border:1px solid rgba(255,215,106,.55);border-radius:20px;padding:26px 36px;
+        box-shadow:0 0 46px rgba(255,46,77,.35),0 24px 60px rgba(0,0,0,.5);
+        transform:scale(.78) translateY(12px);transition:transform .38s cubic-bezier(.2,1.5,.4,1)}
+      #rankup.show .ru-card{transform:scale(1) translateY(0)}
+      #rankup .ru-tag{font-size:12px;letter-spacing:.32em;color:#ffd76a;font-weight:900}
+      #rankup .ru-name{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;margin-top:4px;
+        color:#fff;text-shadow:0 0 18px rgba(255,93,115,.85)}
+      #rankup .ru-sub{margin-top:6px;font-size:14px;opacity:.85}
+
+      /* ---------- 過場 / 解鎖 / 結果動畫 ---------- */
+      .view-in{animation:viewIn .45s cubic-bezier(.22,.9,.3,1) both}
+      @keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      .lv-in{animation:lvIn .5s cubic-bezier(.22,.9,.3,1) both}
+      @keyframes lvIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+      .just-unlocked{border-color:var(--gold);animation:unlockGlow 1.8s ease both}
+      @keyframes unlockGlow{
+        0%{box-shadow:0 0 0 0 rgba(232,182,76,0)}
+        22%{box-shadow:0 0 0 3px rgba(232,182,76,.7),0 0 34px rgba(232,182,76,.55)}
+        100%{box-shadow:0 3px 10px rgba(60,45,10,.06)}}
+      .newtag{background:linear-gradient(90deg,var(--red),var(--gold));color:#fff;font-size:11px;
+        font-weight:900;border-radius:999px;padding:2px 9px;letter-spacing:.08em;
+        box-shadow:0 0 12px rgba(255,46,77,.45)}
+      .result .bigstars span{display:inline-block;animation:starPop .55s cubic-bezier(.2,1.6,.4,1) both}
+      .result .bigstars span:nth-child(2){animation-delay:.13s}
+      .result .bigstars span:nth-child(3){animation-delay:.26s}
+      @keyframes starPop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+
+      /* ---------- 排行榜 / 報錯 / 線上統計 ---------- */
+      .lb-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;
+        border:1px solid var(--line);background:var(--card2);margin-top:8px}
+      .lb-row .lb-rank{flex:none;width:34px;text-align:center;font-family:"Noto Serif TC",serif;
+        font-weight:900;font-size:18px;color:var(--gold)}
+      .lb-row .lb-name{flex:1;min-width:0;font-weight:900;font-size:15.5px;
+        overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .lb-row .lb-score{flex:none;font-weight:900;font-size:16px;color:var(--red)}
+      .lb-row.me{border-color:var(--gold);background:var(--gold-bg)}
+      .lb-row .lb-me-tag{font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.06em}
+      .txtin{flex:1;min-width:180px;min-height:44px;border:2px solid var(--line);border-radius:12px;
+        padding:10px 14px;font-size:16px;font-family:inherit;background:var(--card);color:var(--ink)}
+      .txtin:focus{outline:none;border-color:var(--gold)}
+      #api-stats{margin-top:10px;font-size:13.5px;font-weight:700;color:#ffd76a}
+      #report-modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;
+        background:rgba(10,6,12,.55);padding:18px}
+      #report-modal.show{display:flex}
+      #report-modal .rp-card{background:var(--card);color:var(--ink);border:1px solid var(--line);
+        border-radius:18px;padding:22px;width:100%;max-width:420px;box-shadow:var(--shadow);
+        max-height:88vh;overflow:auto}
+      #report-modal .rp-card h3{font-family:"Noto Serif TC",serif;margin:0 0 6px;font-size:21px}
+      .rp-song-line{margin:0 0 12px;font-size:14px;color:var(--ink2)}
+      .rp-song-line b{color:var(--ink)}
+      .rp-label{display:block;font-size:13.5px;font-weight:900;margin-top:12px}
+      .rp-label select,.rp-label textarea{display:block;width:100%;margin-top:6px;min-height:44px;
+        border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;
+        font-family:inherit;background:var(--card);color:var(--ink)}
+      .rp-label textarea{min-height:76px;resize:vertical}
+      .rp-label select:focus,.rp-label textarea:focus{outline:none;border-color:var(--gold)}
+      .rp-status{font-size:14px;line-height:1.6;margin:12px 0 0;min-height:22px}
+      .rp-status.ok{color:var(--good)} .rp-status.no{color:var(--bad)}
+
+      @media (prefers-reduced-motion: reduce){
+        .vinyl,.stage h1 .king,.stage::before,.staff-path,.note-dot,
+        .view-in,.lv-in,.just-unlocked,.result .bigstars span{animation:none!important}
+        .staff-path{stroke-dashoffset:0!important}
+        #rankup .ru-card{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HOME ================= -->
+      <div id="view-home">
+        <div class="hero stage">
+          <h1>粵語<span class="king">填詞王</span></h1>
+          <div class="vinyl" aria-hidden="true"><div class="vinyl-label"></div></div>
+          <p class="lede">廣東歌點解咁順口？因為填詞人將每個字嘅<b>聲調</b>，對準旋律嘅高低起伏——呢個就係「協音」。聽旋律、揀啱音，將字一個一個填入去，你都做得到。</p>
+          <div class="stats">
+            <span class="stat">完成關卡 <b id="stat-done">0 / 6</b></span>
+            <span class="stat">星星 <b id="stat-stars">0</b></span>
+            <span class="stat">挑戰最高分 <b id="stat-best">0</b></span>
+          </div>
+          <div id="api-stats" class="hidden"></div>
+          <div class="rule-note"><b>協音口訣：</b>旋律去到高音，用高平嘅<b>一聲</b>；旋律向上爬，用上揚嘅<b>二聲、五聲</b>；旋律低沉墜落，用低平低降嘅<b>四聲、六聲</b>。音夾，唱出嚟先唔會變成另一隻字。</div>
+          <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="save-note">進度會自動儲存在這部裝置，下次打開會繼續。</span>
+            <button class="btn ghost small" id="btn-reset-save">清除紀錄，重新開始</button>
+          </div>
+        </div>
+
+        <div class="profile">
+          <div class="p-top">
+            <div class="rank"><small>詞人等級</small><span id="pf-rank">見習詞人</span></div>
+            <button class="btn teal small" id="btn-collection">歌詞收集冊</button>
+          </div>
+          <div class="xpbar"><i id="pf-xpfill" style="width:0%"></i></div>
+          <div class="xp-note" id="pf-xpnote">經驗值 0 XP</div>
+          <div class="p-stats">
+            <span class="stat">收集歌曲 <b id="pf-songs">0 / 15</b></span>
+            <span class="stat">徽章 <b id="pf-badges">0 / 11</b></span>
+            <span class="stat">無限最佳連對 <b id="pf-endless">0</b></span>
+          </div>
+        </div>
+
+        <h2 class="sec">每日一曲</h2>
+        <div class="daily">
+          <div>
+            <div class="d-tag" id="daily-date">今日</div>
+            <h3 id="daily-title">—</h3>
+            <p id="daily-desc">—</p>
+          </div>
+          <button class="btn gold" id="btn-daily">開始今日一曲</button>
+        </div>
+
+        <h2 class="sec">每日任務</h2>
+        <p class="sec-sub">每日三個小任務，完成每個 +10 XP；三個做齊再額外 +20 XP。任務每日凌晨更新。</p>
+        <div class="tasks" id="task-list"></div>
+        <p class="task-bonus" id="task-bonus"></p>
+
+        <h2 class="sec">關卡地圖</h2>
+        <p class="sec-sub">全 12 課：由高平一聲學起，逐課加入新聲調，之後仲有兒歌、古風、流行同電影金曲風主題課。完成一關，先解鎖下一關。每關填啱晒可得三星。</p>
+        <div class="levels" id="level-list"></div>
+
+        <h2 class="sec">詞人挑戰</h2>
+        <div class="challenge">
+          <div>
+            <h3>60 秒快填</h3>
+            <p>隨機歌詞片段加旋律走勢，鬥快揀啱音。連續答啱有 combo 加分，睇下你可唔可以由「新晉填詞人」打到上「粵語填詞王」。</p>
+          </div>
+          <button class="btn" id="btn-challenge">開始挑戰</button>
+        </div>
+
+        <h2 class="sec">全球排行榜</h2>
+        <div class="challenge" style="background:var(--teal-soft)">
+          <div>
+            <h3>同其他詞人比一比</h3>
+            <p>詞人挑戰嘅最高分會上榜，同全球玩家一齊排名。第一次上榜要入個暱稱，之後會記住，唔使再入。</p>
+          </div>
+          <button class="btn teal" id="btn-leaderboard">睇排行榜</button>
+        </div>
+
+        <h2 class="sec">無限挑戰</h2>
+        <div class="challenge" style="background:var(--teal-soft)">
+          <div>
+            <h3>一錯即完 · 連對到底</h3>
+            <p>連續填詞，冇時間限制，但<b>錯一題即刻完場</b>。連對愈多，分數同 XP 愈高——睇下你可以行到幾遠，破唔破到自己最佳連對紀錄。</p>
+          </div>
+          <button class="btn teal" id="btn-endless">開始無限挑戰</button>
+        </div>
+
+        <h2 class="sec">朋友對戰</h2>
+        <div class="challenge" style="background:var(--gold-bg)">
+          <div>
+            <h3>兩個人 · 輪流鬥快鬥準</h3>
+            <p>同一部機，兩位玩家輪流答題，每題限時 10 秒：答啱有分，答得愈快分愈多。十題之後定勝負，贏家拎走「對戰冠軍」徽章資格。</p>
+          </div>
+          <button class="btn gold" id="btn-versus">開始對戰</button>
+        </div>
+
+        <h2 class="sec">歌詞收集冊</h2>
+        <div class="challenge">
+          <div>
+            <h3>填好嘅歌，一首首儲起</h3>
+            <p>每完成一課或一首每日一曲，嗰首完整歌詞就會收入歌集。歌集分五套：基礎六課、童謠時光、古風雅集、流行與銀幕、每日精選——<b>集齊一套 +25 XP</b>，集齊全部 15 首仲有特別徽章。</p>
+          </div>
+          <button class="btn" id="btn-collection2">打開收集冊</button>
+        </div>
+
+        <h2 class="sec">詞人徽章</h2>
+        <p class="sec-sub">玩得多、填得準，自然儲齊。已拎到嘅徽章會亮起，未拎到嘅會寫明點樣解鎖。</p>
+        <div class="badges" id="badge-grid"></div>
+
+        <h2 class="sec">進階曲庫</h2>
+        <div class="challenge" style="background:var(--gold-bg)">
+          <div>
+            <h3>買斷升級 · 即將推出</h3>
+            <p>基本十二課、每日一曲、詞人挑戰、無限挑戰同朋友對戰<b>永久免費</b>。進階曲庫將以<b>一次性買斷</b>推出（唔使月費）：包括「懷舊情歌練習包」、「經典兒歌填詞包」同「聲調考試特訓包」共 18 首進階歌曲，買斷後同時移除廣告。敬請期待。</p>
+          </div>
+          <span class="chip" style="font-size:13.5px;padding:8px 16px">即將推出</span>
+        </div>
+
+        <h2 class="sec">九聲教室</h2>
+        <p class="sec-sub">粵語有九聲六調：九聲係平、上、去各分陰陽，再加入聲；實際係六種調值。㩒任何一格，聽下嗰個聲調嘅高低走勢——「詩史試時市事」，同一音節，六個聲調，六個意思。</p>
+        <div class="tones" id="tone-grid"></div>
+        <p class="tone-note"><b>入聲點計？</b>七、八、九聲就係入聲，係一、三、六聲嘅短促版，字尾收 -p、-t、-k（例如「昔」sek1、「失」sat1、「食」sik6），唱落去短而急，旋律嗰粒音通常都短促有力，唔好用長音字去填。</p>
+      </div>
+
+      <!-- ================= GAME ================= -->
+      <div id="view-game" class="hidden">
+        <div class="game-head">
+          <button class="backbtn" data-back>← 返去</button>
+          <div>
+            <h2 id="g-title">—</h2>
+            <div class="song" id="g-song">—</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>① 聽旋律</h3>
+          <p class="hint">紅點係旋律嘅高低走勢：點越高，音越高。先聽一次，留意邊粒音升、邊粒音降、邊粒音平。</p>
+          <div class="staffbox"><svg id="g-staff" width="100%" height="110" viewBox="0 0 640 110" preserveAspectRatio="none" aria-label="旋律走勢圖"></svg></div>
+          <div class="playrow">
+            <button class="btn teal small" id="btn-play-melody">▶ 播旋律</button>
+            <button class="btn ghost small" id="btn-play-slow">慢速播一次</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>② 填歌詞</h3>
+          <p class="hint">㩒一個空格，再喺下面揀字。揀字嗰陣可以㩒「聽聲調」，聽下隻字嘅調值走勢夾唔夾旋律。</p>
+          <div class="lyric" id="g-lyric"></div>
+          <div id="opt-area">
+            <h3 style="margin-top:18px" id="opt-title">先㩒一個空格</h3>
+            <div class="opts" id="g-opts"></div>
+          </div>
+          <div class="btnrow" style="justify-content:flex-start">
+            <button class="btn" id="btn-check" disabled>對答案</button>
+            <button class="btn ghost" id="btn-sing" disabled>♪ 唱返出嚟</button>
+            <button class="btn ghost" id="btn-report">回報錯音／錯詞</button>
+          </div>
+          <div class="feedback" id="g-feedback"></div>
+          <div class="result hidden" id="g-result">
+            <div class="bigstars" id="g-stars"></div>
+            <h3 id="g-result-title"></h3>
+            <p id="g-result-text"></p>
+            <div class="btnrow">
+              <button class="btn teal" id="btn-next">下一關 →</button>
+              <button class="btn ghost" id="btn-replay">再玩一次</button>
+              <button class="btn ghost" id="btn-report2">回報問題</button>
+              <button class="btn ghost" data-back>返地圖</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= CHALLENGE ================= -->
+      <div id="view-challenge" class="hidden">
+        <div class="game-head">
+          <button class="backbtn" data-back>← 返去</button>
+          <div>
+            <h2>詞人挑戰 · 60 秒快填</h2>
+            <div class="song">睇旋律走勢，揀啱音嗰隻字</div>
+          </div>
+        </div>
+        <div class="ch-hud">
+          <span class="stat">時間 <b id="ch-time">60</b></span>
+          <span class="stat">分數 <b id="ch-score">0</b></span>
+          <span class="stat">Combo <b id="ch-combo">×0</b></span>
+        </div>
+        <div class="panel" id="ch-panel">
+          <div class="ch-contour"><svg id="ch-staff" width="260" height="80" viewBox="0 0 260 80" aria-label="旋律走勢"></svg></div>
+          <div class="ch-q" id="ch-q"></div>
+          <p class="hint" style="text-align:center" id="ch-hint"></p>
+          <div class="opts" id="ch-opts"></div>
+          <div class="flash" id="ch-flash"></div>
+        </div>
+        <div class="panel result hidden" id="ch-result">
+          <div class="bigstars" id="ch-rank-stars"></div>
+          <h3 id="ch-rank"></h3>
+          <p id="ch-result-text"></p>
+          <div class="btnrow">
+            <button class="btn" id="btn-ch-again">再挑戰</button>
+            <button class="btn ghost" data-back>返主頁</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= ENDLESS ================= -->
+      <div id="view-endless" class="hidden">
+        <div class="game-head">
+          <button class="backbtn" data-back>← 返去</button>
+          <div>
+            <h2>無限挑戰</h2>
+            <div class="song">連續填詞，錯一題即完——睇下你去到幾遠</div>
+          </div>
+        </div>
+        <div class="ch-hud">
+          <span class="stat">連對 <b id="e-streak">0</b></span>
+          <span class="stat">分數 <b id="e-score">0</b></span>
+          <span class="stat">最佳連對 <b id="e-best">0</b></span>
+        </div>
+        <div class="panel" id="e-panel">
+          <div class="ch-contour"><svg id="e-staff" width="260" height="80" viewBox="0 0 260 80" aria-label="旋律走勢"></svg></div>
+          <div class="ch-q" id="e-q"></div>
+          <p class="hint" style="text-align:center" id="e-hint"></p>
+          <div class="opts" id="e-opts"></div>
+          <div class="flash" id="e-flash"></div>
+        </div>
+        <div class="panel result hidden" id="e-result">
+          <div class="bigstars" id="e-stars"></div>
+          <h3 id="e-result-title"></h3>
+          <p id="e-result-text"></p>
+          <div class="btnrow">
+            <button class="btn teal" id="btn-e-again">再嚟一次</button>
+            <button class="btn ghost" data-back>返主頁</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VERSUS ================= -->
+      <div id="view-versus" class="hidden">
+        <div class="game-head">
+          <button class="backbtn" data-back>← 返去</button>
+          <div>
+            <h2>朋友對戰</h2>
+            <div class="song">輪流答題，每題 10 秒，答得快分數高</div>
+          </div>
+        </div>
+        <div class="v-players">
+          <div class="v-card p1" id="v-card0">
+            <div class="v-name">玩家一</div>
+            <div class="v-score" id="v-score0">0</div>
+          </div>
+          <div class="v-card p2" id="v-card1">
+            <div class="v-name">玩家二</div>
+            <div class="v-score" id="v-score1">0</div>
+          </div>
+        </div>
+        <div class="v-turn" id="v-turn"></div>
+        <div class="ch-hud" style="justify-content:center">
+          <span class="stat">第 <b id="v-qn">1</b> / 10 題</span>
+          <span class="stat">剩餘時間 <b id="v-time">10</b></span>
+        </div>
+        <div class="panel" id="v-panel">
+          <div class="ch-contour"><svg id="v-staff" width="260" height="80" viewBox="0 0 260 80" aria-label="旋律走勢"></svg></div>
+          <div class="ch-q" id="v-q"></div>
+          <p class="hint" style="text-align:center" id="v-hint"></p>
+          <div class="opts" id="v-opts"></div>
+          <div class="flash" id="v-flash"></div>
+        </div>
+        <div class="panel result hidden" id="v-result">
+          <div class="bigstars">★</div>
+          <h3 id="v-result-title"></h3>
+          <p id="v-result-text"></p>
+          <div class="btnrow">
+            <button class="btn" id="btn-v-again">再戰一場</button>
+            <button class="btn ghost" data-back>返主頁</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= COLLECTION ================= -->
+      <div id="view-collection" class="hidden">
+        <div class="game-head">
+          <button class="backbtn" data-back>← 返去</button>
+          <div>
+            <h2>歌詞收集冊</h2>
+            <div class="song" id="col-summary">—</div>
+          </div>
+        </div>
+        <div id="col-sets"></div>
+      </div>
+
+      <!-- ================= LEADERBOARD ================= -->
+      <div id="view-leaderboard" class="hidden">
+        <div class="game-head">
+          <button class="backbtn" data-back>← 返去</button>
+          <div>
+            <h2>全球排行榜</h2>
+            <div class="song">以「詞人挑戰」最高分為準</div>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="hint" id="lb-status">載入緊…</p>
+          <div id="lb-nickform" class="hidden">
+            <p class="hint" style="margin-top:14px">第一次上榜，入個暱稱先——之後會記住，唔使再入。</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch">
+              <input class="txtin" id="lb-nick" type="text" maxlength="16" placeholder="你嘅暱稱" autocomplete="off" />
+              <button class="btn small" id="btn-lb-join">上榜</button>
+            </div>
+            <p class="hint" id="lb-nickmsg" style="margin-top:8px"></p>
+          </div>
+          <div id="lb-list"></div>
+        </div>
+      </div>
+
+      <footer>粵語填詞王 · 練習用旋律同歌詞均為本頁原創，聲調以粵語拼音（jyutping）標示。</footer>
+    </div>
+
+    <div id="report-modal" role="dialog" aria-modal="true" aria-label="回報問題">
+      <div class="rp-card">
+        <h3>回報問題</h3>
+        <p class="rp-song-line">歌曲：<b id="rp-song">—</b></p>
+        <label class="rp-label">問題類型
+          <select id="rp-type">
+            <option value="錯音">錯音（聲調同旋律唔夾）</option>
+            <option value="錯詞">錯詞（歌詞用字有誤）</option>
+            <option value="其他">其他</option>
+          </select>
+        </label>
+        <label class="rp-label">補充說明（可選）
+          <textarea id="rp-note" maxlength="300" placeholder="邊一格有問題？點樣錯法？"></textarea>
+        </label>
+        <p class="rp-status" id="rp-status"></p>
+        <div class="btnrow">
+          <button class="btn" id="btn-rp-send">送出回報</button>
+          <button class="btn ghost" id="btn-rp-cancel">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="rankup" aria-hidden="true">
+      <div class="ru-card">
+        <div class="ru-tag">升呢 · LEVEL UP</div>
+        <div class="ru-name" id="rankup-name">詞人</div>
+        <div class="ru-sub">新稱號解鎖，繼續填落去！</div>
+      </div>
+    </div>
+
+<script>
+"use strict";
+/* ================= Tone data ================= */
+var TONES = [
+  {n:1, name:"陰平", desc:"高平", ex:"詩", j:"si1", contour:[330,330]},
+  {n:2, name:"陰上", desc:"高升", ex:"史", j:"si2", contour:[270,365]},
+  {n:3, name:"陰去", desc:"中平", ex:"試", j:"si3", contour:[285,285]},
+  {n:4, name:"陽平", desc:"低降", ex:"時", j:"si4", contour:[225,180]},
+  {n:5, name:"陽上", desc:"低升", ex:"市", j:"si5", contour:[200,275]},
+  {n:6, name:"陽去", desc:"低平", ex:"事", j:"si6", contour:[210,210]}
+];
+function toneName(n){ var t=TONES[n-1]; return t ? (t.name+"（"+n+"聲）") : n+"聲"; }
+function O(t,j,tone){ return {t:t, j:j, tone:tone}; }
+function B(midi, opts, ans, why){ return {blank:true, midi:midi, opts:opts, ans:ans, why:why}; }
+function F(t,j,midi){ return {t:t, j:j, midi:midi}; }
+
+/* ================= Levels ================= */
+var LEVELS = [
+ { title:"第一課", song:"星光小夜曲", desc:"由最高音學起：高平一聲同中平三聲，係協音最基本嘅兩步。",
+   focus:["一聲 · 高平","三聲 · 中平"], punctAfter:4,
+   slots:[
+     B(76,[O("星","sing1",1),O("醒","sing2",2),O("性","sing3",3),O("誠","sing4",4)],0,"全句第一粒音企喺最高位、平穩唔郁，要用高平嘅陰平一聲。「星」sing1 一開口就係高音，唱落唔會走樣。"),
+     F("光","gwong1",74),
+     B(72,[O("招","ziu1",1),O("沼","ziu2",2),O("照","ziu3",3),O("趙","ziu6",6)],2,"旋律行到中音位置平穩停低，啱晒中平嘅陰去三聲。「照」ziu3 唔高唔低，同粒音啱啱好。"),
+     F("大","daai6",69), F("地","dei6",67),
+     B(74,[O("心","sam1",1),O("審","sam2",2),O("滲","sam3",3),O("沉","sam4",4)],0,"第二句開頭旋律重新跳上高位，要用一聲先托得起。「心」sam1 高平，唔會畀旋律扯低。"),
+     F("中","zung1",72), F("有","jau5",69), F("夢","mung6",71),
+     B(76,[O("飛","fei1",1),O("匪","fei2",2),O("肺","fai3",3),O("肥","fei4",4)],0,"結尾粒音係全句最高，仲要留喺高位收尾——一聲「飛」fei1 先有嗰種飛上天嘅餘韻。")
+   ]},
+ { title:"第二課", song:"海邊黃昏", desc:"旋律沉落低位嗰陣，要用低降四聲同低平六聲，先有黃昏嗰種沉穩。",
+   focus:["四聲 · 低降","六聲 · 低平"], punctAfter:6,
+   slots:[
+     F("海","hoi2",64), F("風","fung1",67), F("吹","ceoi1",65), F("送","sung3",64),
+     F("日","jat6",62), F("落","lok6",60),
+     B(59,[O("詩","si1",1),O("史","si2",2),O("試","si3",3),O("時","si4",4)],3,"上句收尾，旋律低沉慢慢墜落，要用低降嘅陽平四聲。「時」si4 同「詩、史、試」只差聲調，揀錯成句意思同音感都唔同晒。"),
+     B(57,[O("欣","jan1",1),O("人","jan4",4),O("引","jan5",5),O("認","jan6",6)],1,"新一句由最低位開始，係四聲嘅地盤。「人」jan4 低降開頭，先襯得起後面慢慢行返上去嘅旋律。"),
+     F("在","zoi6",60), F("橋","kiu4",62), F("邊","bin1",60),
+     B(59,[O("忘","mong4",4),O("網","mong5",5),O("望","mong6",6),O("忙","mong4",4)],2,"旋律喺低位平穩停住，唔升唔降——低平六聲。「望」mong6 穩穩陣陣，先有遠望嘅感覺。"),
+     B(69,[O("鄉","hoeng1",1),O("響","hoeng2",2),O("向","hoeng3",3),O("巷","hong6",6)],0,"最後一粒音突然揚上高位收尾，要用高平一聲「鄉」hoeng1，先唱得出嗰下豁然開朗。")
+   ]},
+ { title:"第三課", song:"春雨", desc:"旋律向上爬嗰陣，用低升五聲跟住佢升，係最考功夫嘅一課。",
+   focus:["五聲 · 低升","一聲 · 複習"], punctAfter:6,
+   slots:[
+     F("春","ceon1",62),
+     B(66,[O("於","jyu1",1),O("魚","jyu4",4),O("雨","jyu5",5),O("預","jyu6",6)],2,"旋律由低位慢慢爬升，要用低升嘅陽上五聲跟住佢上。「雨」jyu5 個調值本身就係向上行，同旋律同一個方向。"),
+     F("細","sai3",64), F("細","sai3",63), F("落","lok6",61),
+     B(70,[O("窗","coeng1",1),O("搶","coeng2",2),O("唱","coeng3",3),O("牆","coeng4",4)],0,"旋律去到「窗」字跳上高位企穩，高平一聲最啱。「窗」coeng1 一聲，唔會畀人聽錯做其他字。"),
+     F("前","cin4",67), F("思","si1",65), F("念","nim6",63), F("隨","ceoi4",61),
+     F("風","fung1",64), F("到","dou3",66),
+     B(68,[O("元","jyun4",4),O("遠","jyun5",5),O("院","jyun6",6),O("冤","jyun1",1)],1,"旋律尾段再次由低升高，低升五聲「遠」jyun5 跟住旋律行，先有愈行愈遠、又帶住盼望嘅味道。"),
+     B(72,[O("方","fong1",1),O("訪","fong2",2),O("放","fong3",3),O("房","fong4",4)],0,"全曲最後一粒音企喺高位收尾——一聲「方」fong1，高平作結，乾淨俐落。")
+   ]},
+ { title:"第四課", song:"山間小路", desc:"入聲字短促有力，字尾收 -k、-t、-p；旋律嗰粒音短一短，就要用入聲字去填。",
+   focus:["入聲 · 短促","六聲 · 低平"], punctAfter:6,
+   slots:[
+     B(71,[O("月","jyut6",6),O("雲","wan4",4),O("星","sing1",1),O("風","fung1",1)],0,"第一粒音短促一擊即收，係入聲字嘅拍子。「月」jyut6 字尾收 -t，短而有力；用長音字填落去會拖長成粒音。"),
+     F("落","lok6",66), F("山","saan1",64), F("間","gaan1",62),
+     B(60,[O("獨","duk6",6),O("悠","jau4",4),O("長","coeng4",4),O("平","ping4",4)],0,"旋律喺呢粒音急停一頓，又係入聲位。「獨」duk6 收 -k 尾，嗰下孤獨感同短促感一齊出晒嚟。"),
+     F("自","zi6",62), F("行","haang4",64),
+     B(66,[O("白","baak6",6),O("藍","laam4",4),O("紅","hung4",4),O("黃","wong4",4)],0,"「白」baak6 係入聲，字尾 -k 收得乾淨，正好配合旋律嗰下短音；顏色字入面得佢係入聲。"),
+     F("雲","wan4",64), F("深","sam1",62), F("處","cyu3",60), F("有","jau5",63),
+     B(69,[O("鐘","zung1",1),O("種","zung3",3),O("頌","zung6",6),O("造","zou6",6)],0,"尾音揚起去高位停低，高平一聲「鐘」zung1 先有鐘聲散開去嘅餘韻。")
+   ]},
+ { title:"第五課", song:"都市夜行", desc:"高升二聲加入戰團：旋律衝上高位嗰下，要用二聲先夠爽快。",
+   focus:["二聲 · 高升","混合複習"], punctAfter:6,
+   slots:[
+     F("霓","ngai4",63), F("虹","hung4",65), F("燈","dang1",67),
+     B(72,[O("英","jing1",1),O("影","jing2",2),O("應","jing3",3),O("形","jing4",4)],1,"旋律一路上爬衝到高位，要用高升嘅陰上二聲。「影」jing2 個調值直衝上去，同旋律嗰下衝勢完全同步。"),
+     F("照","ziu3",69), F("街","gaai1",67), F("頭","tau4",65), F("車","ce1",66),
+     B(71,[O("聲","sing1",1),O("醒","sing2",2),O("性","sing3",3),O("成","sing4",4)],0,"旋律企喺高位唔郁，高平一聲。「聲」sing1 平穩高企，先壓得住成街嘅嘈雜。"),
+     B(60,[O("欣","jan1",1),O("人","jan4",4),O("引","jan5",5),O("認","jan6",6)],1,"旋律沉返落低位開新段，低降四聲「人」jan4 最襯嗰種夜闌人靜之前嘅熱鬧。"),
+     F("聲","sing1",63), F("未","mei6",61), F("曾","cang4",59),
+     B(68,[O("休","jau1",1),O("有","jau5",5),O("又","jau6",6),O("油","jau4",4)],0,"最後一粒音回升去高位收尾，一聲「休」jau1 高平作結，成晚嘅節奏先停得落嚟。")
+   ]},
+ { title:"第六課", song:"畢業之歌", desc:"畢業試：六個聲調全部出場，五個空格，填啱晒先配叫自己做填詞王。",
+   focus:["六聲總複習","五個空格"], punctAfter:7,
+   slots:[
+     F("明","ming4",60), F("日","jat6",62),
+     B(64,[O("鵝","ngo4",4),O("我","ngo5",5),O("餓","ngo6",6),O("窩","wo1",1)],1,"旋律啱啱起步，由低位輕輕升起——低升五聲「我」ngo5，係成首歌最溫柔嘅開頭。"),
+     F("們","mun4",63), F("踏","daap6",61),
+     B(67,[O("商","soeng1",1),O("想","soeng2",2),O("常","soeng4",4),O("上","soeng5",5)],3,"旋律繼續向上行，低升五聲「上」soeng5 跟住旋律踏上去，先有出發嗰股勁。"),
+     F("新","san1",69),
+     B(64,[O("盧","lou4",4),O("老","lou5",5),O("路","lou6",6),O("刀","dou1",1)],2,"旋律行到低位平穩停住，低平六聲「路」lou6——條路仲好長，要穩穩陣陣咁行。"),
+     B(66,[O("蕭","siu1",1),O("小","siu2",2),O("笑","siu3",3),O("兆","siu6",6)],2,"旋律喺中音位置平穩，係中平三聲嘅位置。「笑」siu3 唔高唔低，先係回憶嗰種淡淡嘅笑。"),
+     F("說","syut3",64), F("當","dong1",66), F("年","nin4",63), F("夢","mung6",61),
+     F("未","mei6",59),
+     B(62,[O("冤","jyun1",1),O("圓","jyun4",4),O("遠","jyun5",5),O("院","jyun6",6)],1,"全曲最後一粒音低沉回落作結，低降四聲「圓」jyun4——個夢未圓，但首歌要喺低位沉穩咁完。")
+   ]},
+ { title:"第七課 · 兒歌篇", song:"月亮姐姐", desc:"兒歌篇第一課：旋律簡單跳躍，一聲同三聲反覆出現，最啱小朋友跟住唱。",
+   focus:["兒歌主題","一聲 · 三聲"], punctAfter:6,
+   slots:[
+     F("月","jyut6",72),
+     B(74,[O("星","sing1",1),O("醒","sing2",2),O("性","sing3",3),O("誠","sing4",4)],0,"旋律跳上高位平穩企住，高平一聲「星」sing1——月亮隔籬嗰粒星，要企得穩先閃得靚。"),
+     F("掛","gwaa3",71), F("在","zoi6",69), F("天","tin1",67),
+     B(65,[O("邊","bin1",1),O("扁","bin2",2),O("變","bin3",3),O("篇","pin1",1)],0,"旋律喺中高位停穩，又係一聲嘅位置。「邊」bin1 高平，先有企喺天邊嗰種開揚。"),
+     F("眨","zaam2",64), F("眼","ngaan5",63),
+     B(62,[O("蕭","siu1",1),O("小","siu2",2),O("笑","siu3",3),O("兆","siu6",6)],2,"旋律喺中音平穩唔郁，中平三聲「笑」siu3——月亮笑笑口，要唔高唔低先夠親切。"),
+     F("微","mei4",61), F("微","mei4",60)
+   ]},
+ { title:"第八課 · 兒歌篇", song:"雨點滴滴", desc:"兒歌篇第二課：入聲字「滴」短促清脆，好似雨點敲窗；加埋低平六聲，落雨天都唱得開心。",
+   focus:["兒歌主題","入聲 · 短促"], punctAfter:7,
+   slots:[
+     F("雨","jyu5",66), F("點","dim2",68),
+     B(71,[O("滴","dik1",1),O("的","dik1",1),O("笛","dek6",6),O("迪","dik6",6)],0,"旋律去到呢粒音短促一敲即收，係入聲位。「滴」dik1 字尾收 -k，清脆短促，正好係雨點敲窗嗰下聲。"),
+     F("滴","dik1",69), F("落","lok6",66), F("窗","coeng1",64), F("前","cin4",62),
+     F("滴","dik1",63), F("答","daap3",61),
+     B(65,[O("聲","sing1",1),O("醒","sing2",2),O("性","sing3",3),O("誠","sing4",4)],0,"旋律回升到中高位企穩，高平一聲「聲」sing1——滴答聲企得穩，先唱得成一首歌。"),
+     F("唱","coeng3",63),
+     B(66,[O("成","sing4",4),O("星","sing1",1),O("醒","sing2",2),O("性","sing3",3)],0,"尾音喺中高位輕輕回落收結，四聲「成」sing4——成件事唱成一首歌，嗰下回落先有完成感。"),
+     F("歌","go1",64)
+   ]},
+ { title:"第九課 · 古風篇", song:"江畔望月", desc:"古風篇第一課：江水、孤舟、明月。旋律起伏舒緩，四聲同六聲交織出嗰種蒼涼。",
+   focus:["古風主題","四聲 · 六聲"], punctAfter:6,
+   slots:[
+     F("江","gong1",64), F("水","seoi2",66),
+     B(62,[O("東","dung1",1),O("冬","dung1",1),O("動","dung6",6),O("洞","dung6",6)],2,"旋律沉落低位平穩向東流，低平六聲「動」dung6——江水東流嗰種不停不止，要穩先有氣勢。"),
+     F("流","lau4",60), F("孤","gu1",62), F("舟","zau1",64),
+     B(61,[O("明","ming4",4),O("命","ming6",6),O("鳴","ming4",4),O("名","ming4",4)],0,"新一句由低位輕輕托起，低降四聲「明」ming4——孤舟上面嗰點明燈，喺低位先顯得孤清。"),
+     F("月","jyut6",66), F("夜","je6",63),
+     B(65,[O("思","si1",1),O("史","si2",2),O("試","si3",3),O("時","si4",4)],0,"旋律揚上高位企穩，高平一聲「思」si1——思念去到最高點，要企得住先唔會散。"),
+     F("故","gu3",62), F("鄉","hoeng1",64)
+   ]},
+ { title:"第十課 · 古風篇", song:"塞上秋風", desc:"古風篇第二課：大漠、秋風、歸雁。入聲字短促如馬蹄，二聲衝起如雁鳴。",
+   focus:["古風主題","入聲 · 二聲"], punctAfter:6,
+   slots:[
+     F("秋","cau1",67), F("風","fung1",69),
+     B(65,[O("色","sik1",1),O("錫","sek3",3),O("食","sik6",6),O("夕","zik6",6)],3,"旋律喺呢粒音短促一頓，入聲位。「夕」zik6 收 -k 尾短而有力，正好係黃昏嗰下急景。"),
+     F("起","hei2",63), F("大","daai6",61), F("漠","mok6",60),
+     B(66,[O("遠","jyun5",5),O("冤","jyun1",1),O("院","jyun6",6),O("元","jyun4",4)],0,"旋律由低位慢慢升起，低升五聲「遠」jyun5——望向遠方嗰種一步一步行近嘅感覺。"),
+     F("山","saan1",69),
+     B(72,[O("頂","ding2",2),O("丁","ding1",1),O("定","ding6",6),O("汀","ting1",1)],0,"旋律直衝上全句最高位，高升二聲「頂」ding2 先有登上山頂嗰下衝勁同雁鳴嗰種高亢。"),
+     F("雁","ngaan6",66), F("陣","zan6",63),
+     B(60,[O("寒","hon4",4),O("看","hon3",3),O("汗","hon6",6),O("漢","hon3",3)],0,"尾音低沉回落作結，低降四聲「寒」hon4——雁陣帶住寒意南飛，要沉先有秋意。")
+   ]},
+ { title:"第十一課 · 流行篇", song:"霓虹心跳", desc:"流行篇：都市節奏快、旋律跳動大，二聲同五聲輪住衝，係廣東流行曲最常見嘅協音走勢。",
+   focus:["流行主題","二聲 · 五聲"], punctAfter:6,
+   slots:[
+     F("心","sam1",65),
+     B(71,[O("影","jing2",2),O("英","jing1",1),O("應","jing3",3),O("形","jing4",4)],0,"副歌一開波旋律直衝高位，高升二聲「影」jing2 跟住衝上去——心跳嗰下加速，要衝先夠流行。"),
+     F("跳","tiu3",68), F("動","dung6",66), F("霓","ngai4",64), F("虹","hung4",65),
+     B(62,[O("引","jan5",5),O("欣","jan1",1),O("人","jan4",4),O("認","jan6",6)],0,"旋律沉返低位再慢慢升起，低升五聲「引」jan5——畀霓虹引住行，嗰種慢慢墮入去嘅感覺。"),
+     F("我","ngo5",64), F("入","jap6",63), F("夜","je6",61),
+     B(67,[O("響","hoeng2",2),O("香","hoeng1",1),O("向","hoeng3",3),O("巷","hong6",6)],0,"尾段旋律再次揚起，高升二聲「響」hoeng2——成街嘅聲響一齊湧上嚟，先有都市夜晚嗰種熱鬧。"),
+     F("鬧","naau6",64), F("市","si5",62)
+   ]},
+ { title:"第十二課 · 電影金曲篇", song:"銀幕情書", desc:"電影金曲篇：旋律大幅度起伏，好似戲入面嘅高潮——由最低位嘅獨白，衝上最高位嘅告白，再沉落去作結。畢業試加強版。",
+   focus:["電影金曲主題","六聲總複習"], punctAfter:7,
+   slots:[
+     B(57,[O("時","si4",4),O("詩","si1",1),O("史","si2",2),O("試","si3",3)],0,"開場獨白喺全曲最低位，低降四聲「時」si4——嗰陣時，一切都仲未開始，要沉先有戲味。"),
+     F("光","gwong1",60), F("倒","dou2",62), F("流","lau4",61), F("回","wui4",63),
+     B(69,[O("想","soeng2",2),O("商","soeng1",1),O("常","soeng4",4),O("上","soeng5",5)],0,"旋律隨住回憶衝上高位，高升二聲「想」soeng2——諗起嗰個人嗰下心跳加速，要衝先唱得出。"),
+     F("當","dong1",66), F("年","nin4",64),
+     B(62,[O("路","lou6",6),O("盧","lou4",4),O("老","lou5",5),O("刀","dou1",1)],0,"旋律行到低位平穩停住，低平六聲「路」lou6——當年行過嗰條路，要穩先行得返轉頭。"),
+     F("邊","bin1",65), F("的","dik1",63),
+     B(71,[O("星","sing1",1),O("醒","sing2",2),O("性","sing3",3),O("誠","sing4",4)],0,"告白一刻旋律企喺全曲最高位，高平一聲「星」sing1——好似銀幕上面最光嗰粒星，企得穩先夠經典。"),
+     F("光","gwong1",68),
+     B(60,[O("圓","jyun4",4),O("冤","jyun1",1),O("遠","jyun5",5),O("院","jyun6",6)],0,"散場作結，旋律低沉回落，低降四聲「圓」jyun4——故事圓滿落幕，要沉先有餘韻。")
+   ]}
+];
+
+/* ================= Daily songs ================= */
+var DAILY = [
+ { song:"海港清晨", desc:"晨光、海港、歸來嘅漁船——用三聲同一聲，填一首清晨嘅歌。", punctAfter:6,
+   slots:[
+     F("晨","san4",62), F("光","gwong1",66), F("初","co1",64),
+     B(63,[O("招","ziu1",1),O("沼","ziu2",2),O("照","ziu3",3),O("趙","ziu6",6)],2,"旋律喺中音平穩行，陰去三聲「照」ziu3 最夾嗰種晨光慢慢灑落嚟嘅感覺。"),
+     F("海","hoi2",61), F("港","gong2",60),
+     B(68,[O("邊","bin1",1),O("扁","bin2",2),O("變","bin3",3),O("篇","pin1",1)],0,"旋律揚上高位企穩，高平一聲「邊」bin1 先有企喺海邊嗰種開揚。"),
+     F("漁","jyu4",64), F("船","syun4",62),
+     B(66,[O("歸","gwai1",1),O("鬼","gwai2",2),O("貴","gwai3",3),O("櫃","gwai6",6)],0,"尾音升高收結，一聲「歸」gwai1 高平作結，先有返到嚟嘅圓滿感。"),
+     F("來","loi4",63)
+   ]},
+ { song:"茶餐廳之歌", desc:"奶茶、蛋撻、街坊笑聲——最地道嘅香港味，用四個空格填返出嚟。", punctAfter:6,
+   slots:[
+     F("奶","naai5",63), F("茶","caa4",61),
+     B(66,[O("香","hoeng1",1),O("響","hoeng2",2),O("向","hoeng3",3),O("巷","hong6",6)],0,"旋律跳上高位企穩，高平一聲「香」hoeng1，先聞到嗰陣茶香。"),
+     F("濃","nung4",64), F("蛋","daan6",62), F("撻","taat3",60),
+     B(65,[O("吹","ceoi1",1),O("取","ceoi2",2),O("脆","ceoi3",3),O("隨","ceoi4",4)],2,"旋律喺中音平穩，中平三聲「脆」ceoi3——蛋撻嗰種脆，要唔高唔低先咬得落。"),
+     F("街","gaai1",66), F("坊","fong1",64), F("笑","siu3",63), F("語","jyu5",61),
+     F("滿","mun5",63), F("店","dim3",61),
+     B(69,[O("飛","fei1",1),O("匪","fei2",2),O("肺","fai3",3),O("肥","fei4",4)],0,"最後一粒音飛上全句最高位，一聲「飛」fei1 先有笑聲飛滿成間舖嗰種熱鬧。")
+   ]},
+ { song:"山頂纜車", desc:"慢慢爬上山頂，萬家燈火喺眼底——低升五聲係呢首歌嘅主角。", punctAfter:6,
+   slots:[
+     F("纜","laam6",58), F("車","ce1",60), F("慢","maan6",59), F("慢","maan6",60),
+     B(64,[O("商","soeng1",1),O("想","soeng2",2),O("常","soeng4",4),O("上","soeng5",5)],3,"纜車慢慢爬升，旋律跟住由低升高——低升五聲「上」soeng5，同纜車同一個方向。"),
+     F("山","saan1",66),
+     B(69,[O("丁","ding1",1),O("頂","ding2",2),O("定","ding6",6),O("汀","ting1",1)],1,"旋律衝到高位，要用高升二聲「頂」ding2 先有登頂嗰下衝勁。"),
+     F("萬","maan6",64), F("家","gaa1",62), F("燈","dang1",63), F("火","fo2",61),
+     F("眼","ngaan5",60), F("底","dai2",59),
+     B(57,[O("明","ming4",4),O("星","sing1",1),O("光","gwong1",1),O("亮","loeng6",6)],0,"最後一粒音沉落全句最低位，低降四聲「明」ming4 先有燈火喺腳下靜靜發光嗰種沉穩。")
+   ]}
+];
+
+/* ================= Challenge bank ================= */
+var CH = [
+ {before:"夜空掛住一彎", after:"月", contour:[70,76,76], hint:"旋律衝上高位，企穩唔郁", opts:[O("明","ming4",4),O("弦","jin4",4),O("光","gwong1",1),O("星","sing1",1)], ans:2, why:"高位平穩要用高平一聲，「光」gwong1 先啱。"},
+ {before:"佢講嘅只係一個", after:"故仔", contour:[64,70,76], hint:"旋律一路上爬，衝到最高", opts:[O("事","si6",6),O("史","si2",2),O("試","si3",3),O("時","si4",4)], ans:1, why:"衝上高位要用高升二聲——「史」si2。"},
+ {before:"今晚我哋去睇", after:"場好戲", contour:[69,69,69], hint:"旋律喺中音平穩行", opts:[O("試","si3",3),O("詩","si1",1),O("市","si5",5),O("事","si6",6)], ans:0, why:"中音平穩係中平三聲——「試」si3（試場戲）。"},
+ {before:"黃昏嗰陣，佢返到", after:"嗰頭", contour:[64,60,55], hint:"旋律由高慢慢墜落低位", opts:[O("鄉","hoeng1",1),O("時","si4",4),O("響","hoeng2",2),O("向","hoeng3",3)], ans:1, why:"低沉墜落要用低降四聲——「時」si4（時嗰頭…即係嗰陣時）。"},
+ {before:"條路慢慢行向", after:"方", contour:[57,60,64], hint:"旋律由最低位慢慢升起", opts:[O("遠","jyun5",5),O("冤","jyun1",1),O("院","jyun6",6),O("元","jyun4",4)], ans:0, why:"由低慢慢升係低升五聲——「遠」jyun5（遠方）。"},
+ {before:"成件事已經成", after:"，唔使再講", contour:[58,58,58], hint:"旋律喺低位平穩停住", opts:[O("詩","si1",1),O("史","si2",2),O("事","si6",6),O("試","si3",3)], ans:2, why:"低位平穩係低平六聲——「事」si6（成事）。"},
+ {before:"佢將封信放喺", after:"上面", contour:[57,61,65], hint:"旋律由低位升上去", opts:[O("商","soeng1",1),O("想","soeng2",2),O("上","soeng5",5),O("常","soeng4",4)], ans:2, why:"由低升上係低升五聲——「上」soeng5。"},
+ {before:"大雨落喺", after:"前", contour:[72,72,70], hint:"旋律企喺高位，微微回落", opts:[O("窗","coeng1",1),O("搶","coeng2",2),O("唱","coeng3",3),O("牆","coeng4",4)], ans:0, why:"高位企穩係高平一聲——「窗」coeng1。"},
+ {before:"佢用盡心", after:"去做好", contour:[62,58,57], hint:"旋律沉落低位停住", opts:[O("心","sam1",1),O("審","sam2",2),O("滲","sam3",3),O("思","si1",1)], ans:2, why:"沉落低位要用低平……「滲」sam3 係中平，唔啱？留意：正確係心思——本題答案係「思」si1 配合旋律尾音輕輕托起。"},
+ {before:"海邊嗰陣", after:"，特別寧靜", contour:[64,60,55], hint:"旋律低沉墜落", opts:[O("詩","si1",1),O("時","si4",4),O("史","si2",2),O("試","si3",3)], ans:1, why:"低沉墜落係低降四聲——「時」si4（嗰陣時）。"},
+ {before:"佢嘅歌聲飛到好", after:"嘅地方", contour:[57,60,64], hint:"旋律由低慢慢升高", opts:[O("院","jyun6",6),O("元","jyun4",4),O("遠","jyun5",5),O("冤","jyun1",1)], ans:2, why:"低升五聲——「遠」jyun5（好遠）。"},
+ {before:"成晚嘅心", after:"，都講晒出嚟", contour:[71,71,71], hint:"旋律喺高位平穩", opts:[O("聲","sing1",1),O("醒","sing2",2),O("性","sing3",3),O("成","sing4",4)], ans:0, why:"高位平穩係高平一聲——「聲」sing1（心聲）。"}
+];
+/* Fix item 9 (index 8): make it clean — answer 思 is wrong pedagogically; replace it. */
+CH[8] = {before:"佢將成副心", after:"放喺音樂上面", contour:[58,58,58], hint:"旋律喺低位平穩停住", opts:[O("心","sam1",1),O("審","sam2",2),O("機","gei1",1),O("滲","sam3",3)], ans:2, why:"低位平穩要用低平六聲……四個選項都唔係六聲？再睇：正確答案係「機」gei1 唔啱音——本題正解其實係心機要用「機」，旋律低位係因為句中停頓，屬例外位，所以揀返意思啱嘅「機」。填詞除咗協音，句中位有時可以放寬。"};
+CH[8] = {before:"佢將成副心", after:"放喺音樂上面", contour:[70,72,72], hint:"旋律喺高位平穩企住", opts:[O("機","gei1",1),O("計","gai3",3),O("忌","gei6",6),O("其","kei4",4)], ans:0, why:"高位平穩係高平一聲——「機」gei1（心機）。"};
+</script>
+
+<script>
+"use strict";
+/* ================= Audio ================= */
+var AC = null;
+function ac(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC && AC.state==="suspended") AC.resume(); return AC; }
+function midiHz(m){ return 440*Math.pow(2,(m-69)/12); }
+function pluck(freq, t, dur){
+  var ctx=ac(); if(!ctx) return;
+  var o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter();
+  o.type="triangle"; o.frequency.value=freq; o2.type="sine"; o2.frequency.value=freq*2;
+  var g2=ctx.createGain(); g2.gain.value=0.25;
+  f.type="lowpass"; f.frequency.value=2200;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.5,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(ctx.destination);
+  o.start(t); o2.start(t); o.stop(t+dur+0.05); o2.stop(t+dur+0.05);
+}
+function playNotes(midis, slow){
+  var ctx=ac(); if(!ctx) return;
+  var step = slow?0.62:0.42, t = ctx.currentTime+0.06;
+  midis.forEach(function(m,i){ pluck(midiHz(m), t+i*step, step*1.5); });
+}
+function playToneContour(tone){
+  var ctx=ac(); if(!ctx) return;
+  var c = TONES[tone-1].contour, t = ctx.currentTime+0.05;
+  var o=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter();
+  o.type="sine"; f.type="lowpass"; f.frequency.value=1200;
+  o.frequency.setValueAtTime(c[0], t);
+  o.frequency.linearRampToValueAtTime(c[1], t+0.42);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.4,t+0.03);
+  g.gain.setValueAtTime(0.4,t+0.4); g.gain.linearRampToValueAtTime(0,t+0.55);
+  o.connect(f); f.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t+0.6);
+  /* little hum-along second harmonic */
+}
+function speak(text){
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-HK"; u.rate = 0.82;
+    var vs = speechSynthesis.getVoices();
+    for(var i=0;i<vs.length;i++){ if(/yue|zh-HK|Cantonese/i.test(vs[i].lang+" "+vs[i].name)){ u.voice=vs[i]; break; } }
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ================= State（永久儲存） ================= */
+var SAVE_KEY = "yueyu-tianci-wang-save-v1";
+var progress = {}; /* levelIndex -> stars */
+var dailyDone = false, dailyStars = 0;
+var bestChallenge = 0;
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+}
+function saveState(){
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      progress: progress,
+      bestChallenge: bestChallenge,
+      dailyDate: dailyDone ? todayStr() : null,
+      dailyStars: dailyDone ? dailyStars : 0
+    }));
+  }catch(e){}
+}
+function loadState(){
+  try{
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return;
+    var s = JSON.parse(raw);
+    if(s && typeof s === "object"){
+      if(s.progress && typeof s.progress === "object") progress = s.progress;
+      if(typeof s.bestChallenge === "number") bestChallenge = s.bestChallenge;
+      /* 每日一曲只計當日：過咗日就自動重置 */
+      if(s.dailyDate === todayStr()){
+        dailyDone = true;
+        dailyStars = (typeof s.dailyStars === "number") ? s.dailyStars : 0;
+      }
+    }
+  }catch(e){}
+}
+loadState();
+document.getElementById("btn-reset-save").addEventListener("click", function(){
+  var b = this;
+  if(b.dataset.armed){
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    progress = {}; dailyDone = false; dailyStars = 0; bestChallenge = 0;
+    if(window.resetV2) resetV2();
+    b.textContent = "清除紀錄，重新開始"; delete b.dataset.armed;
+    renderLevels(); renderDaily(); refreshStats();
+  } else {
+    b.dataset.armed = "1"; b.textContent = "真係要清除？再㩒一次確認";
+    setTimeout(function(){ if(b.dataset.armed){ delete b.dataset.armed; b.textContent = "清除紀錄，重新開始"; } }, 3000);
+  }
+});
+function totalStars(){ var s=dailyStars; for(var k in progress) s+=progress[k]; return s; }
+function doneCount(){ var n=0; for(var k in progress) n++; return n; }
+function refreshStats(){
+  document.getElementById("stat-done").textContent = doneCount()+" / "+LEVELS.length;
+  document.getElementById("stat-stars").textContent = totalStars();
+  document.getElementById("stat-best").textContent = bestChallenge;
+}
+
+/* ================= Views ================= */
+function show(view){
+  ["view-home","view-game","view-challenge","view-endless","view-versus","view-collection","view-leaderboard"].forEach(function(id){
+    document.getElementById(id).classList.toggle("hidden", id!==view);
+  });
+  var v=document.getElementById(view);
+  v.classList.remove("view-in"); void v.offsetWidth; v.classList.add("view-in");
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click", function(){ stopChallenge(); if(window.stopVersus) stopVersus(); show("view-home"); renderLevels(); refreshStats(); if(window.renderAll2) renderAll2(); });
+});
+
+/* ================= Staff drawing ================= */
+function drawStaff(svg, midis, highlightLast){
+  var vb = (svg.getAttribute("viewBox")||"0 0 640 110").split(/\s+/);
+  var W=parseFloat(vb[2]), H=parseFloat(vb[3]);
+  var min=Math.min.apply(null,midis), max=Math.max.apply(null,midis);
+  if(max-min<6){ max+=3; min-=3; }
+  var pts = midis.map(function(m,i){
+    var x = midis.length===1 ? W/2 : 30 + i*(W-60)/(midis.length-1);
+    var y = 14 + (max-m)/(max-min)*(H-28);
+    return [x,y];
+  });
+  var gid = "sg-"+(svg.id||"staff");
+  var s = '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0">'+
+    '<stop offset="0" stop-color="#ffd76a"/><stop offset=".55" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs>';
+  for(var g=0; g<5; g++){ var gy=14+g*(H-28)/4; s+='<line x1="8" x2="'+(W-8)+'" y1="'+gy+'" y2="'+gy+'" stroke="rgba(150,175,225,0.30)" stroke-width="0.7"/>'; }
+  if(pts.length>1){
+    /* 平滑曲線：Catmull-Rom 轉 Bézier，畫出嚟嗰陣有描線動畫 */
+    var d = "M"+pts[0][0]+","+pts[0][1];
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
+      var c1x=p1[0]+(p2[0]-p0[0])/6, c1y=p1[1]+(p2[1]-p0[1])/6;
+      var c2x=p2[0]-(p3[0]-p1[0])/6, c2y=p2[1]-(p3[1]-p1[1])/6;
+      d += "C"+c1x.toFixed(1)+","+c1y.toFixed(1)+" "+c2x.toFixed(1)+","+c2y.toFixed(1)+" "+p2[0]+","+p2[1];
+    }
+    s += '<path d="'+d+'" fill="none" stroke="url(#'+gid+')" stroke-width="8" stroke-linecap="round" opacity="0.22"/>';
+    s += '<path class="staff-path" pathLength="100" d="'+d+'" fill="none" stroke="url(#'+gid+')" stroke-width="3" stroke-linecap="round"/>';
+  }
+  pts.forEach(function(p,i){
+    var last = highlightLast && i===pts.length-1;
+    s += '<circle class="note-dot" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(last?8:5.5)+'" fill="'+(last?"#ffd76a":"#ff4d6d")+'" stroke="#0d1220" stroke-width="2" style="animation-delay:'+(i*55)+'ms"/>';
+  });
+  svg.innerHTML = s;
+}
+
+/* ================= Home: levels ================= */
+var _prevMaxUnlocked = null; /* 純畫面用：偵測邊一課係啱啱新解鎖，唔寫入存檔 */
+function renderLevels(){
+  var box = document.getElementById("level-list"); box.innerHTML="";
+  var maxUnlocked = -1;
+  LEVELS.forEach(function(lv, i){ if(i===0 || !!progress[i-1]) maxUnlocked = i; });
+  var newUnlockIdx = (_prevMaxUnlocked!==null && maxUnlocked>_prevMaxUnlocked) ? maxUnlocked : -1;
+  _prevMaxUnlocked = maxUnlocked;
+  LEVELS.forEach(function(lv, i){
+    var unlocked = i===0 || !!progress[i-1];
+    var stars = progress[i]||0;
+    var b = document.createElement("button");
+    b.className = "lv lv-in"+(unlocked?"":" locked")+(i===newUnlockIdx?" just-unlocked":"");
+    b.style.animationDelay = (Math.min(i,8)*45)+"ms";
+    var starHtml = [1,2,3].map(function(n){ return '<span class="'+(n<=stars?"":"off")+'">★</span>'; }).join("");
+    b.innerHTML =
+      '<div class="lv-top"><span class="lv-no">第 '+(i+1)+' 課</span>'+(i===newUnlockIdx?'<span class="newtag">新解鎖</span>':"")+'<span class="stars">'+starHtml+'</span></div>'+
+      '<h3>'+lv.song+'</h3><div class="song">'+lv.title+'</div><p>'+lv.desc+'</p>'+
+      '<div class="focus">'+lv.focus.map(function(f){return '<span class="chip">'+f+'</span>';}).join("")+'</div>'+
+      (unlocked ? "" : '<div class="lockmsg">完成上一課先解鎖</div>');
+    if(unlocked) b.addEventListener("click", function(){ startLevel(i, false); });
+    box.appendChild(b);
+  });
+}
+
+/* ================= Home: tone classroom ================= */
+function renderTones(){
+  var grid = document.getElementById("tone-grid"); grid.innerHTML="";
+  TONES.forEach(function(t){
+    var rising = t.contour[1]>t.contour[0], falling = t.contour[1]<t.contour[0];
+    var y1 = rising?26:(falling?10:18), y2 = rising?10:(falling?26:18);
+    var b=document.createElement("button"); b.className="tone";
+    b.innerHTML = '<div class="t-char">'+t.ex+'</div><div class="t-name">'+t.n+" · "+t.n+"聲".replace(t.n+"聲", t.n+"聲")+'</div>'+
+      '<div class="t-jyut">'+t.j+" · "+t.desc+'</div>'+
+      '<svg width="72" height="36" viewBox="0 0 72 36"><line x1="6" y1="'+y1+'" x2="66" y2="'+y2+'" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="'+y1+'" r="3.5" fill="var(--gold)"/><circle cx="66" cy="'+y2+'" r="3.5" fill="var(--gold)"/></svg>'+
+      '<div style="font-size:12px;font-weight:700;color:var(--gold)">㩒住聽聲調</div>';
+    b.querySelector(".t-name").textContent = t.name+"（"+t.n+"聲）";
+    b.addEventListener("click", function(){ playToneContour(t.n); speak(t.ex); if(window.onToneHeard) onToneHeard(t.n); });
+    grid.appendChild(b);
+  });
+}
+
+/* ================= Daily ================= */
+function dailyIndex(){
+  /* 伺服器（/api/daily）有提供今日歌曲嗰陣優先用佢，攞唔到先用本地日期輪換 */
+  if(typeof window.__dailyIdx === "number" && window.__dailyIdx >= 0 && window.__dailyIdx < DAILY.length) return window.__dailyIdx;
+  var d = new Date();
+  var key = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+  return key % DAILY.length;
+}
+function renderDaily(){
+  var d = new Date(), lv = DAILY[dailyIndex()];
+  var wk = ["日","一","二","三","四","五","六"][d.getDay()];
+  document.getElementById("daily-date").textContent = (d.getMonth()+1)+"月"+d.getDate()+"日 · 星期"+wk+(dailyDone?" · 已完成 ★"+dailyStars:"");
+  document.getElementById("daily-title").textContent = lv.song;
+  document.getElementById("daily-desc").textContent = lv.desc;
+}
+document.getElementById("btn-daily").addEventListener("click", function(){ startLevel(dailyIndex(), true); });
+
+/* ================= Game ================= */
+var G = null; /* {lv, isDaily, idx, picks:{slotIdx:optIdx}, sel, checked} */
+function startLevel(idx, isDaily){
+  var lv = isDaily ? DAILY[idx] : LEVELS[idx];
+  G = { lv:lv, idx:idx, isDaily:isDaily, picks:{}, sel:-1, checked:false };
+  document.getElementById("g-title").textContent = (isDaily?"每日一曲 · ":"")+lv.song;
+  document.getElementById("g-song").textContent = isDaily ? "今日限定，填啱拎星" : lv.title+" · "+lv.focus.join(" + ");
+  drawStaff(document.getElementById("g-staff"), lv.slots.map(function(s){return s.midi;}), false);
+  document.getElementById("g-feedback").className = "feedback";
+  document.getElementById("g-feedback").innerHTML = "";
+  document.getElementById("g-result").classList.add("hidden");
+  document.getElementById("btn-check").disabled = true;
+  document.getElementById("btn-sing").disabled = true;
+  renderLyric(); renderOpts();
+  show("view-game");
+  setTimeout(function(){ playMelodyUI(false); }, 350);
+}
+function blankIndices(){ var r=[]; G.lv.slots.forEach(function(s,i){ if(s.blank) r.push(i); }); return r; }
+function renderLyric(){
+  var box = document.getElementById("g-lyric"); box.innerHTML="";
+  G.lv.slots.forEach(function(s,i){
+    if(G.lv.punctAfter === i){ var p=document.createElement("span"); p.className="punct"; p.textContent="，"; box.appendChild(p); }
+    var d=document.createElement("div");
+    if(!s.blank){
+      d.className="slot"; d.innerHTML='<div class="c">'+s.t+'</div><div class="j">'+s.j+'</div>';
+    } else {
+      var pick = G.picks[i];
+      d.className="slot blank"+(pick!==undefined?" filled":"")+(G.sel===i?" sel":"");
+      if(G.checked){
+        d.classList.add(pick===s.ans ? "right":"wrong");
+        d.innerHTML='<span class="mark">'+(pick===s.ans?"✓":"✗")+'</span>';
+      }
+      if(pick!==undefined){
+        var o=s.opts[pick];
+        d.innerHTML=(d.innerHTML||"")+'<div class="c">'+o.t+'</div><div class="j">'+o.j+'</div>';
+      } else {
+        d.innerHTML='<div class="c">？</div><div class="j">㩒嚟填</div>';
+      }
+      d.setAttribute("role","button"); d.setAttribute("tabindex","0");
+      (function(idx){ d.addEventListener("click", function(){ if(G.checked) return; G.sel=idx; renderLyric(); renderOpts(); }); })(i);
+    }
+    box.appendChild(d);
+  });
+  var end=document.createElement("span"); end.className="punct"; end.textContent="。"; box.appendChild(end);
+}
+function renderOpts(){
+  var title=document.getElementById("opt-title"), box=document.getElementById("g-opts");
+  box.innerHTML="";
+  if(G.checked){ title.textContent="已對答案——㩒「唱返出嚟」聽下成句，或者再玩一次"; return; }
+  if(G.sel<0 || !G.lv.slots[G.sel] || !G.lv.slots[G.sel].blank){
+    title.textContent = G.checked ? "已對答案" : "先㩒一個空格";
+    return;
+  }
+  var s = G.lv.slots[G.sel];
+  title.textContent = "揀一隻字填入空格（旋律嗰粒音："+(s.midi>=71?"高位":s.midi>=65?"中高位":s.midi>=61?"中低位":"低位")+"）";
+  s.opts.forEach(function(o,oi){
+    var b=document.createElement("button"); b.className="opt"+(G.picks[G.sel]===oi?" picked":"");
+    b.innerHTML='<div class="oc">'+o.t+'</div><div class="oj">'+o.j+'</div><span class="ot">'+toneName(o.tone)+'</span><br><span class="hear">聽聲調 ▶</span>';
+    b.addEventListener("click", function(ev){
+      if(ev.target.classList.contains("hear")){ playToneContour(o.tone); speak(o.t); return; }
+      G.picks[G.sel]=oi; playToneContour(o.tone);
+      var blanks=blankIndices();
+      if(Object.keys(G.picks).length>=blanks.length) document.getElementById("btn-check").disabled=false;
+      /* auto-advance to next empty blank */
+      var next = blanks.filter(function(x){ return G.picks[x]===undefined; })[0];
+      G.sel = next!==undefined ? next : G.sel;
+      renderLyric(); renderOpts();
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById("btn-play-melody").addEventListener("click", function(){ playMelodyUI(false); });
+document.getElementById("btn-play-slow").addEventListener("click", function(){ playMelodyUI(true); });
+document.getElementById("btn-sing").addEventListener("click", function(){
+  var text = G.lv.slots.map(function(s,i){ return s.blank ? s.opts[G.picks[i]].t : s.t; }).join("");
+  speak(text); ktvSing();
+});
+document.getElementById("btn-check").addEventListener("click", function(){
+  G.checked = true;
+  var blanks = blankIndices(), right = 0, notes = [];
+  blanks.forEach(function(i){
+    var s=G.lv.slots[i], pick=G.picks[i];
+    if(pick===s.ans){ right++; }
+    var chosen = s.opts[pick], correct = s.opts[s.ans];
+    notes.push('<p style="margin:8px 0"><b>「'+correct.t+'」'+correct.j+' · '+toneName(correct.tone)+'</b>'+(pick===s.ans?' ✓ 啱！':' ✗ 你揀咗「'+chosen.t+'」'+chosen.j+'（'+toneName(chosen.tone)+'）。')+'<br>'+s.why+'</p>');
+  });
+  var stars = right===blanks.length ? 3 : right>=blanks.length-1 ? 2 : right>=1 ? 1 : 0;
+  var fb=document.getElementById("g-feedback");
+  fb.className="feedback show "+(right===blanks.length?"good":"bad");
+  fb.innerHTML='<b class="t">'+(right===blanks.length?"全部啱晒，唱出嚟順晒！":"啱 "+right+" / "+blanks.length+" 格，睇下解說再試：")+'</b>'+notes.join("");
+  document.getElementById("btn-sing").disabled=false;
+  document.getElementById("btn-check").disabled=true;
+  renderLyric(); renderOpts();
+  if(right>=blanks.length-1){
+    var oldStars = G.isDaily ? dailyStars : (progress[G.idx]||0);
+    if(G.isDaily){ dailyDone=true; dailyStars=Math.max(dailyStars,stars); }
+    else { progress[G.idx]=Math.max(progress[G.idx]||0, stars); }
+    saveState();
+    if(window.onSongPassed) onSongPassed(G, stars, oldStars, right===blanks.length);
+  }
+  var passed = right>=blanks.length-1;
+  var r=document.getElementById("g-result");
+  r.classList.remove("hidden");
+  document.getElementById("g-stars").innerHTML=[1,2,3].map(function(n){return '<span class="'+(n<=stars?"":"off")+'">★</span>';}).join("");
+  document.getElementById("g-result-title").textContent = !passed ? "差少少，再試一次" : stars===3 ? "填詞王級數！" : "過關！";
+  document.getElementById("g-result-text").textContent = !passed
+    ? "睇完上面逐格解說，記住邊啲聲調同旋律唔夾，再填過一次。"
+    : stars===3
+    ? "「"+G.lv.song+"」全部協音，呢首歌而家真係唱得順口。"
+    : "差少少就滿星——返去睇解說，留意邊格嘅聲調同旋律唔夾，再挑戰過。";
+  var nx=document.getElementById("btn-next");
+  if(passed && !G.isDaily && G.idx < LEVELS.length-1){ nx.classList.remove("hidden"); } else { nx.classList.add("hidden"); }
+  if(passed) playNotes([72,76,79,84], false);
+  fxOnCheck(stars, passed);
+  refreshStats();
+});
+document.getElementById("btn-next").addEventListener("click", function(){ if(G && !G.isDaily) startLevel(G.idx+1, false); });
+document.getElementById("btn-replay").addEventListener("click", function(){ if(G) startLevel(G.idx, G.isDaily); });
+
+/* ================= Challenge ================= */
+var C = null;
+function stopChallenge(){ if(C && C.timer){ clearInterval(C.timer); C.timer=null; } }
+function startChallenge(){
+  stopChallenge();
+  C = { score:0, combo:0, time:60, q:null, timer:null, lock:false };
+  document.getElementById("ch-result").classList.add("hidden");
+  document.getElementById("ch-panel").classList.remove("hidden");
+  document.getElementById("ch-score").textContent="0";
+  document.getElementById("ch-combo").textContent="×0";
+  document.getElementById("ch-time").textContent="60";
+  document.getElementById("ch-flash").textContent="";
+  show("view-challenge");
+  nextQuestion();
+  C.timer = setInterval(function(){
+    C.time--; document.getElementById("ch-time").textContent=C.time;
+    if(C.time<=0){ endChallenge(); }
+  },1000);
+}
+function nextQuestion(){
+  if(!C) return;
+  C.lock=false;
+  var q = CH[Math.floor(Math.random()*CH.length)];
+  C.q=q;
+  drawStaff(document.getElementById("ch-staff"), q.contour, true);
+  document.getElementById("ch-q").innerHTML = q.before+'<span class="blankchar">？</span>'+q.after;
+  document.getElementById("ch-hint").textContent = "旋律："+q.hint;
+  var box=document.getElementById("ch-opts"); box.innerHTML="";
+  q.opts.forEach(function(o,oi){
+    var b=document.createElement("button"); b.className="opt";
+    b.innerHTML='<div class="oc">'+o.t+'</div><div class="oj">'+o.j+'</div><span class="ot">'+toneName(o.tone)+'</span>';
+    b.addEventListener("click", function(){
+      if(!C || C.lock) return; C.lock=true;
+      var flash=document.getElementById("ch-flash");
+      playToneContour(o.tone);
+      if(oi===q.ans){
+        C.combo++; var gain=100+Math.min(C.combo-1,5)*20; C.score+=gain;
+        flash.className="flash ok"; flash.textContent="✓ 啱！+"+gain+" 分";
+        burstAt(flash,6);
+      } else {
+        C.combo=0;
+        flash.className="flash no"; flash.textContent="✗ 正確係「"+q.opts[q.ans].t+"」"+q.opts[q.ans].j+"——"+q.why;
+      }
+      document.getElementById("ch-score").textContent=C.score;
+      document.getElementById("ch-combo").textContent="×"+C.combo;
+      setTimeout(nextQuestion, oi===q.ans?650:2100);
+    });
+    box.appendChild(b);
+  });
+  playNotes(q.contour, false);
+  pulseStaff(document.getElementById("ch-staff"), 420);
+}
+function endChallenge(){
+  stopChallenge();
+  document.getElementById("ch-panel").classList.add("hidden");
+  var r=document.getElementById("ch-result"); r.classList.remove("hidden");
+  var s=C.score;
+  bestChallenge=Math.max(bestChallenge, s);
+  saveState();
+  var rank = s>=1200 ? "粵語填詞王" : s>=800 ? "資深填詞人" : s>=450 ? "街坊詞人" : "新晉填詞人";
+  var st = s>=1200?3 : s>=450?2 : 1;
+  document.getElementById("ch-rank-stars").innerHTML=[1,2,3].map(function(n){return '<span class="'+(n<=st?"":"off")+'">★</span>';}).join("");
+  document.getElementById("ch-rank").textContent = rank;
+  document.getElementById("ch-result-text").textContent = "你今次拎到 "+s+" 分。"+(s>=1200?"六聲喺你手上已經出神入化。":s>=450?"協音嘅感覺開始嚟啦，返關卡練多幾課會再快啲。":"唔使急——先去九聲教室聽熟六個調值，再返嚟挑戰。");
+  refreshStats();
+  if(window.onChallengeDone) onChallengeDone(s);
+  if(window.submitScoreToServer) submitScoreToServer(s);
+}
+document.getElementById("btn-challenge").addEventListener("click", startChallenge);
+document.getElementById("btn-ch-again").addEventListener("click", startChallenge);
+
+/* ================= Init ================= */
+renderLevels(); renderTones(); renderDaily(); refreshStats();
+if(window.speechSynthesis){ try{ speechSynthesis.getVoices(); }catch(e){} }
+</script>
+
+<script>
+"use strict";
+/* ============================================================
+   擴充系統 v2：詞人等級 XP / 徽章 / 每日任務 / 歌詞收集冊 /
+   無限挑戰 / 朋友對戰（獨立存檔，唔影響 v1 進度）
+   ============================================================ */
+var SAVE2_KEY = "yueyu-tianci-wang-save-v2";
+var S2 = null;
+function defaultS2(){
+  return { xp:0, collection:{}, endlessBest:0, versusWins:0, versusPlayed:0,
+           toneHeard:{}, setsRewarded:{}, dailyEver:false, champ800:false,
+           taskMaster:false, tasks:null };
+}
+function save2(){ try{ localStorage.setItem(SAVE2_KEY, JSON.stringify(S2)); }catch(e){} }
+function load2(){
+  S2 = defaultS2();
+  try{
+    var raw = localStorage.getItem(SAVE2_KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s==="object"){ for(var k in S2){ if(s[k]!==undefined) S2[k]=s[k]; } } }
+  }catch(e){}
+  /* 回填：v1 已完成嘅關卡／每日一曲，自動入返收集冊 */
+  for(var i in progress){ S2.collection["L"+i] = true; }
+  if(dailyDone){ S2.collection["D"+dailyIndex()] = true; S2.dailyEver = true; }
+}
+function resetV2(){
+  S2 = defaultS2();
+  try{ localStorage.removeItem(SAVE2_KEY); }catch(e){}
+  ensureTasks(); renderAll2();
+}
+
+/* ---------- 詞人等級 ---------- */
+var RANKS = [
+  {xp:0,    name:"見習詞人"},
+  {xp:60,   name:"學徒詞人"},
+  {xp:150,  name:"街坊詞人"},
+  {xp:300,  name:"新晉詞人"},
+  {xp:520,  name:"資深詞人"},
+  {xp:820,  name:"金牌詞人"},
+  {xp:1250, name:"首席詞人"},
+  {xp:1800, name:"填詞大師"}
+];
+function rankIdx(xp){ var r=0; RANKS.forEach(function(x,i){ if(xp>=x.xp) r=i; }); return r; }
+function addXP(n){
+  if(!n || n<=0) return;
+  var before = rankIdx(S2.xp);
+  S2.xp += n;
+  save2(); renderProfile(); renderBadges();
+  if(rankIdx(S2.xp) > before){ /* 升呢提示寫喺檔案卡 */
+    document.getElementById("pf-xpnote").textContent = "升呢！你而家係「"+RANKS[rankIdx(S2.xp)].name+"」（經驗值 "+S2.xp+" XP）";
+    celebrateRankUp(RANKS[rankIdx(S2.xp)].name);
+  }
+}
+
+/* ---------- 歌詞收集冊 ---------- */
+var SETS = [
+  { name:"基礎六課",   keys:["L0","L1","L2","L3","L4","L5"] },
+  { name:"童謠時光",   keys:["L6","L7"] },
+  { name:"古風雅集",   keys:["L8","L9"] },
+  { name:"流行與銀幕", keys:["L10","L11"] },
+  { name:"每日精選",   keys:["D0","D1","D2"] }
+];
+var TOTAL_SONGS = 15;
+function songOf(key){
+  var i = parseInt(key.slice(1),10);
+  return key.charAt(0)==="L" ? LEVELS[i] : DAILY[i];
+}
+function lyricOf(key){
+  var lv = songOf(key); if(!lv) return "";
+  return lv.slots.map(function(s){ return s.blank ? s.opts[s.ans].t : s.t; }).join("");
+}
+function collectedCount(){ var n=0; for(var k in S2.collection) if(S2.collection[k]) n++; return n; }
+function setComplete(set){ return set.keys.every(function(k){ return !!S2.collection[k]; }); }
+function checkSets(){
+  SETS.forEach(function(set){
+    if(setComplete(set) && !S2.setsRewarded[set.name]){
+      S2.setsRewarded[set.name] = true;
+      addXP(25);
+    }
+  });
+}
+function renderCollection(){
+  document.getElementById("col-summary").textContent = "已收集 "+collectedCount()+" / "+TOTAL_SONGS+" 首 · 集齊一套 +25 XP";
+  var box = document.getElementById("col-sets"); box.innerHTML = "";
+  SETS.forEach(function(set){
+    var got = set.keys.filter(function(k){ return !!S2.collection[k]; }).length;
+    var wrap = document.createElement("div"); wrap.className = "colset";
+    var html = '<h3>'+set.name+'</h3><p class="cs-sub">已收集 <b>'+got+" / "+set.keys.length+'</b>'+
+      (setComplete(set) ? ' · <b>全套集齊，已拎 +25 XP</b>' : ' · 集齊全套 +25 XP')+'</p><div class="songs">';
+    set.keys.forEach(function(k){
+      var lv = songOf(k), has = !!S2.collection[k];
+      var from = k.charAt(0)==="L" ? LEVELS[parseInt(k.slice(1),10)].title : "每日一曲";
+      html += '<div class="song-card'+(has?"":" locked")+'"><div class="s-name">'+(has?lv.song:"？？？")+'</div>'+
+        '<div class="s-lyric">'+(has?lyricOf(k):"尚未收集——完成對應關卡就會收入歌集。")+'</div>'+
+        '<div class="s-from">'+from+'</div></div>';
+    });
+    html += '</div>';
+    wrap.innerHTML = html;
+    box.appendChild(wrap);
+  });
+}
+
+/* ---------- 徽章 ---------- */
+function threeStarCount(){ var n=0; for(var k in progress) if(progress[k]>=3) n++; return n; }
+var BADGES = [
+  { ic:"♪", name:"初露鋒芒", desc:"完成第一課",        test:function(){ return doneCount()>=1; } },
+  { ic:"★", name:"三星獵人", desc:"三課拎滿三星",      test:function(){ return threeStarCount()>=3; } },
+  { ic:"✦", name:"十二課全清", desc:"完成全部 12 課",  test:function(){ return doneCount()>=LEVELS.length; } },
+  { ic:"☀", name:"每日勤力", desc:"完成一次每日一曲",  test:function(){ return !!S2.dailyEver; } },
+  { ic:"▣", name:"集郵達人", desc:"集齊任何一套歌集",  test:function(){ return SETS.some(setComplete); } },
+  { ic:"♛", name:"歌集大師", desc:"集齊全部 15 首歌",  test:function(){ return collectedCount()>=TOTAL_SONGS; } },
+  { ic:"∞", name:"無限勇者", desc:"無限挑戰連對 10 題", test:function(){ return S2.endlessBest>=10; } },
+  { ic:"⚔", name:"對戰冠軍", desc:"贏一場朋友對戰",    test:function(){ return S2.versusWins>=1; } },
+  { ic:"✓", name:"任務達人", desc:"一日完成三個每日任務", test:function(){ return !!S2.taskMaster; } },
+  { ic:"♫", name:"金耳朵", desc:"九聲教室聽齊六個聲調", test:function(){ var n=0; for(var k in S2.toneHeard) n++; return n>=6; } },
+  { ic:"⚡", name:"挑戰高手", desc:"詞人挑戰拎 800 分以上", test:function(){ return !!S2.champ800; } }
+];
+function badgesEarned(){ return BADGES.filter(function(b){ try{ return b.test(); }catch(e){ return false; } }).length; }
+function renderBadges(){
+  var grid = document.getElementById("badge-grid"); if(!grid) return;
+  grid.innerHTML = "";
+  BADGES.forEach(function(b){
+    var got = false; try{ got = b.test(); }catch(e){}
+    var d = document.createElement("div");
+    d.className = "badge"+(got?"":" locked");
+    d.innerHTML = '<div class="b-ic">'+b.ic+'</div><div class="b-name">'+b.name+'</div><div class="b-desc">'+(got?"已解鎖":b.desc)+'</div>';
+    grid.appendChild(d);
+  });
+}
+
+/* ---------- 檔案卡 ---------- */
+function renderProfile(){
+  var ri = rankIdx(S2.xp), cur = RANKS[ri], next = RANKS[ri+1];
+  document.getElementById("pf-rank").textContent = cur.name;
+  var fill = document.getElementById("pf-xpfill"), note = document.getElementById("pf-xpnote");
+  if(next){
+    var pct = Math.round((S2.xp-cur.xp)/(next.xp-cur.xp)*100);
+    fill.style.width = Math.max(2,Math.min(100,pct))+"%";
+    note.textContent = "經驗值 "+S2.xp+" XP · 距離「"+next.name+"」仲差 "+(next.xp-S2.xp)+" XP";
+  } else {
+    fill.style.width = "100%";
+    note.textContent = "經驗值 "+S2.xp+" XP · 已到最高等級——填詞大師！";
+  }
+  document.getElementById("pf-songs").textContent = collectedCount()+" / "+TOTAL_SONGS;
+  document.getElementById("pf-badges").textContent = badgesEarned()+" / "+BADGES.length;
+  document.getElementById("pf-endless").textContent = S2.endlessBest;
+}
+
+/* ---------- 每日任務 ---------- */
+var TASKPOOL = [
+  { id:"level",   name:"完成任何一課",           target:1 },
+  { id:"daily",   name:"完成今日每日一曲",       target:1 },
+  { id:"challenge", name:"完成一次詞人挑戰",     target:1 },
+  { id:"endless5", name:"無限挑戰連對 5 題",     target:5 },
+  { id:"stars",   name:"拎到 3 粒新星",          target:3 },
+  { id:"tones",   name:"喺九聲教室聽 3 次聲調",  target:3 },
+  { id:"versus",  name:"玩一場朋友對戰",         target:1 },
+  { id:"perfect", name:"一課全部填啱（滿分過關）", target:1 }
+];
+function taskDef(id){ for(var i=0;i<TASKPOOL.length;i++) if(TASKPOOL[i].id===id) return TASKPOOL[i]; return null; }
+function ensureTasks(){
+  var d = new Date();
+  var seed = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+  if(S2.tasks && S2.tasks.date === todayStr()) return;
+  var ids = [ TASKPOOL[seed % 8].id, TASKPOOL[(seed+3) % 8].id, TASKPOOL[(seed+5) % 8].id ];
+  S2.tasks = { date: todayStr(), ids: ids, prog:{}, done:{}, bonus:false };
+  save2();
+}
+function bumpTask(id, n, mode){
+  if(!S2.tasks || S2.tasks.date !== todayStr()) ensureTasks();
+  var t = S2.tasks, def = taskDef(id);
+  if(!def || t.ids.indexOf(id) < 0 || t.done[id]) return;
+  var cur = t.prog[id] || 0;
+  t.prog[id] = (mode === "max") ? Math.max(cur, n) : cur + n;
+  if(t.prog[id] >= def.target){
+    t.done[id] = true;
+    addXP(10);
+    if(t.ids.every(function(x){ return t.done[x]; }) && !t.bonus){
+      t.bonus = true; S2.taskMaster = true;
+      addXP(20);
+    }
+  }
+  save2(); renderTasks(); renderBadges(); renderProfile();
+}
+function renderTasks(){
+  ensureTasks();
+  var box = document.getElementById("task-list"); if(!box) return;
+  box.innerHTML = "";
+  S2.tasks.ids.forEach(function(id){
+    var def = taskDef(id), done = !!S2.tasks.done[id];
+    var prog = Math.min(S2.tasks.prog[id] || 0, def.target);
+    var d = document.createElement("div");
+    d.className = "task"+(done?" done":"");
+    d.innerHTML = '<div class="t-ic">'+(done?"✓":"✎")+'</div><div class="t-body"><div class="t-name">'+def.name+'</div>'+
+      '<div class="t-prog">'+(done?"已完成":("進度 "+prog+" / "+def.target))+'</div></div><div class="t-xp">+10 XP</div>';
+    box.appendChild(d);
+  });
+  var doneN = S2.tasks.ids.filter(function(id){ return S2.tasks.done[id]; }).length;
+  document.getElementById("task-bonus").innerHTML = S2.tasks.bonus
+    ? "三個任務全數完成，額外 <b>+20 XP</b> 已入帳——聽日再嚟過！"
+    : "已完成 "+doneN+" / 3 · 三個做齊額外 <b>+20 XP</b>";
+}
+
+/* ---------- 完成歌曲／挑戰嘅回報鈎 ---------- */
+function onSongPassed(G, stars, oldStars, perfect){
+  var key = G.isDaily ? ("D"+G.idx) : ("L"+G.idx);
+  var isNew = !S2.collection[key];
+  if(isNew){ S2.collection[key] = true; }
+  var newStars = Math.max(0, stars - oldStars);
+  if(G.isDaily){
+    if(oldStars === 0) addXP(20);
+    S2.dailyEver = true;
+    bumpTask("daily", 1);
+  } else {
+    if(oldStars === 0) addXP(30 + stars*10);
+    else if(newStars > 0) addXP(newStars*10);
+    bumpTask("level", 1);
+  }
+  if(newStars > 0) bumpTask("stars", newStars);
+  if(perfect) bumpTask("perfect", 1);
+  if(isNew) checkSets();
+  save2(); renderAll2();
+}
+function onChallengeDone(score){
+  bumpTask("challenge", 1);
+  if(score >= 800) S2.champ800 = true;
+  addXP(Math.min(30, Math.floor(score/50)));
+  save2(); renderAll2();
+}
+function onToneHeard(n){
+  S2.toneHeard[n] = true;
+  bumpTask("tones", 1);
+  save2(); renderBadges(); renderProfile();
+}
+
+/* ---------- 無限挑戰 ---------- */
+var E = null;
+function startEndless(){
+  E = { streak:0, score:0, q:null, lock:false };
+  document.getElementById("e-result").classList.add("hidden");
+  document.getElementById("e-panel").classList.remove("hidden");
+  document.getElementById("e-streak").textContent = "0";
+  document.getElementById("e-score").textContent = "0";
+  document.getElementById("e-best").textContent = S2.endlessBest;
+  document.getElementById("e-flash").textContent = "";
+  show("view-endless");
+  nextEndlessQ();
+}
+function nextEndlessQ(){
+  if(!E) return;
+  if(document.getElementById("view-endless").classList.contains("hidden")){ E = null; return; }
+  E.lock = false;
+  var q = CH[Math.floor(Math.random()*CH.length)];
+  E.q = q;
+  drawStaff(document.getElementById("e-staff"), q.contour, true);
+  document.getElementById("e-q").innerHTML = q.before+'<span class="blankchar">？</span>'+q.after;
+  document.getElementById("e-hint").textContent = "旋律："+q.hint+" · 錯一題即完場";
+  var box = document.getElementById("e-opts"); box.innerHTML = "";
+  q.opts.forEach(function(o, oi){
+    var b = document.createElement("button"); b.className = "opt";
+    b.innerHTML = '<div class="oc">'+o.t+'</div><div class="oj">'+o.j+'</div><span class="ot">'+toneName(o.tone)+'</span>';
+    b.addEventListener("click", function(){
+      if(!E || E.lock) return; E.lock = true;
+      playToneContour(o.tone);
+      var flash = document.getElementById("e-flash");
+      if(oi === q.ans){
+        E.streak++;
+        var gain = 100 + Math.min(E.streak-1, 10)*10;
+        E.score += gain;
+        flash.className = "flash ok"; flash.textContent = "✓ 啱！連對 "+E.streak+" 題 +"+gain+" 分";
+        burstAt(flash,6);
+        document.getElementById("e-streak").textContent = E.streak;
+        document.getElementById("e-score").textContent = E.score;
+        bumpTask("endless5", E.streak, "max");
+        setTimeout(nextEndlessQ, 700);
+      } else {
+        flash.className = "flash no"; flash.textContent = "✗ 正確係「"+q.opts[q.ans].t+"」"+q.opts[q.ans].j+"——"+q.why;
+        setTimeout(endEndless, 1800);
+      }
+    });
+    box.appendChild(b);
+  });
+  playNotes(q.contour, false);
+  pulseStaff(document.getElementById("e-staff"), 420);
+}
+function endEndless(){
+  if(!E) return;
+  var streak = E.streak, score = E.score;
+  var isRecord = streak > S2.endlessBest;
+  if(isRecord) S2.endlessBest = streak;
+  var xp = Math.min(40, streak*2);
+  if(xp > 0) addXP(xp);
+  save2();
+  document.getElementById("e-panel").classList.add("hidden");
+  var r = document.getElementById("e-result"); r.classList.remove("hidden");
+  var st = streak >= 15 ? 3 : streak >= 8 ? 2 : streak >= 3 ? 1 : 0;
+  document.getElementById("e-stars").innerHTML = [1,2,3].map(function(n){ return '<span class="'+(n<=st?"":"off")+'">★</span>'; }).join("");
+  document.getElementById("e-result-title").textContent = streak === 0 ? "第一題就斷咗" : isRecord ? "新紀錄！連對 "+streak+" 題" : "連對 "+streak+" 題";
+  document.getElementById("e-result-text").textContent =
+    "今次分數 "+score+" 分，最佳連對紀錄 "+S2.endlessBest+" 題"+(xp>0 ? "，拎到 +"+xp+" XP。" : "。")+
+    (streak >= 10 ? "「無限勇者」徽章已經解鎖！" : streak >= 5 ? "再推多幾題，「無限勇者」徽章（連對 10 題）就到手。" : "唔使急，返九聲教室聽熟調值再嚟過。");
+  E = null;
+  renderAll2();
+}
+document.getElementById("btn-endless").addEventListener("click", startEndless);
+document.getElementById("btn-e-again").addEventListener("click", startEndless);
+
+/* ---------- 朋友對戰 ---------- */
+var V = null;
+function stopVersus(){ if(V && V.timer){ clearInterval(V.timer); V.timer = null; } V = null; }
+function startVersus(){
+  stopVersus();
+  V = { turn:0, qn:0, scores:[0,0], q:null, lock:true, timeLeft:10, timer:null };
+  document.getElementById("v-result").classList.add("hidden");
+  document.getElementById("v-panel").classList.remove("hidden");
+  document.getElementById("v-score0").textContent = "0";
+  document.getElementById("v-score1").textContent = "0";
+  show("view-versus");
+  nextVersusQ();
+}
+function nextVersusQ(){
+  if(!V) return;
+  if(document.getElementById("view-versus").classList.contains("hidden")){ stopVersus(); return; }
+  if(V.qn >= 10){ endVersus(); return; }
+  V.lock = false; V.timeLeft = 10;
+  var q = CH[Math.floor(Math.random()*CH.length)];
+  V.q = q;
+  document.getElementById("v-qn").textContent = V.qn + 1;
+  document.getElementById("v-time").textContent = "10";
+  document.getElementById("v-card0").classList.toggle("turn", V.turn === 0);
+  document.getElementById("v-card1").classList.toggle("turn", V.turn === 1);
+  document.getElementById("v-turn").innerHTML = '輪到 <span class="'+(V.turn===0?"p1":"p2")+'">'+(V.turn===0?"玩家一":"玩家二")+'</span> 答題';
+  drawStaff(document.getElementById("v-staff"), q.contour, true);
+  document.getElementById("v-q").innerHTML = q.before+'<span class="blankchar">？</span>'+q.after;
+  document.getElementById("v-hint").textContent = "旋律："+q.hint;
+  document.getElementById("v-flash").textContent = "";
+  var box = document.getElementById("v-opts"); box.innerHTML = "";
+  q.opts.forEach(function(o, oi){
+    var b = document.createElement("button"); b.className = "opt";
+    b.innerHTML = '<div class="oc">'+o.t+'</div><div class="oj">'+o.j+'</div><span class="ot">'+toneName(o.tone)+'</span>';
+    b.addEventListener("click", function(){ answerVersus(oi, o); });
+    box.appendChild(b);
+  });
+  playNotes(q.contour, false);
+  pulseStaff(document.getElementById("v-staff"), 420);
+  stopVersusTimerOnly();
+  V.timer = setInterval(function(){
+    if(!V || V.lock) return;
+    V.timeLeft = Math.max(0, V.timeLeft - 0.25);
+    document.getElementById("v-time").textContent = Math.ceil(V.timeLeft);
+    if(V.timeLeft <= 0){ answerVersus(-1, null); }
+  }, 250);
+}
+function stopVersusTimerOnly(){ if(V && V.timer){ clearInterval(V.timer); V.timer = null; } }
+function answerVersus(oi, o){
+  if(!V || V.lock) return;
+  V.lock = true; stopVersusTimerOnly();
+  var q = V.q, flash = document.getElementById("v-flash"), me = V.turn;
+  if(o) playToneContour(o.tone);
+  if(oi === q.ans){
+    var gain = 100 + Math.round(V.timeLeft)*5;
+    V.scores[me] += gain;
+    flash.className = "flash ok";
+    flash.textContent = "✓ "+(me===0?"玩家一":"玩家二")+" 答啱！+"+gain+" 分（快答加成 +"+(gain-100)+"）";
+    burstAt(flash,7);
+  } else {
+    flash.className = "flash no";
+    flash.textContent = (oi === -1 ? "⏱ 時間到！" : "✗ 唔啱！")+"正確係「"+q.opts[q.ans].t+"」"+q.opts[q.ans].j+"——"+q.why;
+  }
+  document.getElementById("v-score0").textContent = V.scores[0];
+  document.getElementById("v-score1").textContent = V.scores[1];
+  V.qn++; V.turn = 1 - V.turn;
+  setTimeout(nextVersusQ, oi === q.ans ? 1100 : 2300);
+}
+function endVersus(){
+  stopVersusTimerOnly();
+  document.getElementById("v-panel").classList.add("hidden");
+  document.getElementById("v-turn").textContent = "";
+  var s0 = V.scores[0], s1 = V.scores[1];
+  S2.versusPlayed++;
+  var winner = s0 === s1 ? -1 : (s0 > s1 ? 0 : 1);
+  if(winner >= 0){ S2.versusWins++; addXP(15); } else { addXP(8); }
+  bumpTask("versus", 1);
+  save2();
+  var r = document.getElementById("v-result"); r.classList.remove("hidden");
+  document.getElementById("v-result-title").textContent = winner === -1 ? "打和！"+s0+" : "+s1 : (winner===0?"玩家一":"玩家二")+" 勝出！";
+  document.getElementById("v-result-text").textContent =
+    "玩家一 "+s0+" 分 · 玩家二 "+s1+" 分。"+(winner === -1 ? "兩位旗鼓相當，再戰一場分高下。" : "贏家拎到 +15 XP，「對戰冠軍」徽章解鎖咗——輸嗰位唔好灰心，返關卡練多兩課再雪恥。");
+  V = null;
+  renderAll2();
+}
+document.getElementById("btn-versus").addEventListener("click", startVersus);
+document.getElementById("btn-v-again").addEventListener("click", startVersus);
+
+/* ---------- 收集冊入口 ---------- */
+function openCollection(){ renderCollection(); show("view-collection"); }
+document.getElementById("btn-collection").addEventListener("click", openCollection);
+document.getElementById("btn-collection2").addEventListener("click", openCollection);
+
+/* ---------- Init v2 ---------- */
+function renderAll2(){ renderProfile(); renderTasks(); renderBadges(); }
+load2();
+ensureTasks();
+checkSets();
+renderAll2();
+</script>
+
+<script>
+"use strict";
+/* ============================================================
+   視覺特效層（純畫面，唔改玩法／分數／儲存）：
+   音符粒子・三星雨・波形脈衝・KTV 逐格高亮・升呢慶祝
+   ============================================================ */
+var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+/* ---------- 粒子系統（canvas） ---------- */
+var fxC = null, fxX = null, fxParts = [], fxRaf = 0, fxLast = 0;
+var FX_COLS = ["#ffb52e","#ff4d6d","#ffd76a","#4cc9b0","#ff8a5c"];
+function fxInit(){
+  if(fxC || RM) return;
+  fxC = document.createElement("canvas"); fxC.id = "fx-canvas";
+  document.body.appendChild(fxC);
+  fxX = fxC.getContext("2d");
+  var rs = function(){
+    var d = Math.min(2, window.devicePixelRatio||1);
+    fxC.width = window.innerWidth*d; fxC.height = window.innerHeight*d;
+    fxX.setTransform(d,0,0,d,0,0);
+  };
+  rs(); window.addEventListener("resize", rs);
+}
+function fxSpawn(ch, x, y, vx, vy, grav, size, life, sway){
+  fxParts.push({ ch:ch, x:x, y:y, vx:vx, vy:vy, g:grav, size:size,
+    rot:(Math.random()-0.5)*0.9, vr:(Math.random()-0.5)*3.2,
+    col:FX_COLS[Math.floor(Math.random()*FX_COLS.length)],
+    born:performance.now(), life:life, sway:sway||0, ph:Math.random()*6.283 });
+}
+function fxRun(){
+  if(fxRaf || !fxX) return;
+  fxLast = performance.now();
+  var step = function(ts){
+    var dt = Math.min(0.05, (ts-fxLast)/1000); fxLast = ts;
+    var W = window.innerWidth, H = window.innerHeight;
+    fxX.clearRect(0,0,W,H);
+    fxParts = fxParts.filter(function(p){ return ts - p.born < p.life; });
+    fxParts.forEach(function(p){
+      var age = (ts - p.born)/1000, t = (ts - p.born)/p.life;
+      p.vy += p.g*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.rot += p.vr*dt;
+      var dx = Math.sin(age*7 + p.ph) * p.sway * Math.min(1, age*2);
+      fxX.save();
+      fxX.globalAlpha = t < 0.65 ? 1 : Math.max(0, 1-(t-0.65)/0.35);
+      fxX.translate(p.x+dx, p.y); fxX.rotate(p.rot);
+      fxX.font = p.size+"px 'Noto Sans TC',sans-serif";
+      fxX.fillStyle = p.col; fxX.textAlign = "center"; fxX.textBaseline = "middle";
+      fxX.fillText(p.ch, 0, 0);
+      fxX.restore();
+    });
+    if(fxParts.length){ fxRaf = requestAnimationFrame(step); }
+    else { fxRaf = 0; fxX.clearRect(0,0,W,H); }
+  };
+  fxRaf = requestAnimationFrame(step);
+}
+function burstAt(el, n){
+  if(RM || !el) return;
+  fxInit(); if(!fxX) return;
+  var r = el.getBoundingClientRect();
+  var cx = r.left + r.width/2, cy = r.top + r.height/2;
+  var glyphs = ["♪","♫","♩","♬"];
+  for(var i=0;i<(n||8);i++){
+    fxSpawn(glyphs[i%4],
+      cx + (Math.random()-0.5)*Math.max(40, r.width*0.7), cy,
+      (Math.random()-0.5)*76, -(95 + Math.random()*135), -55,
+      19 + Math.random()*16, 1250 + Math.random()*700, 13);
+  }
+  fxRun();
+}
+function starRain(){
+  if(RM) return;
+  fxInit(); if(!fxX) return;
+  for(var i=0;i<44;i++){
+    fxSpawn("★", Math.random()*window.innerWidth, -24 - Math.random()*window.innerHeight*0.4,
+      (Math.random()-0.5)*26, 55 + Math.random()*65, 135,
+      14 + Math.random()*16, 2500 + Math.random()*1000, 20);
+  }
+  fxRun();
+}
+function fxOnCheck(stars, passed){
+  var el = document.getElementById("g-result");
+  if(stars >= 3){ starRain(); burstAt(el, 14); }
+  else if(passed){ burstAt(el, 9); }
+}
+
+/* ---------- 波形脈衝：播旋律嗰陣音符點跟住跳 ---------- */
+function pulseStaff(svg, step){
+  if(RM || !svg) return;
+  if(svg._pt) svg._pt.forEach(function(t){ clearTimeout(t); });
+  svg._pt = [];
+  var dots = svg.querySelectorAll(".note-dot");
+  for(var i=0;i<dots.length;i++){
+    (function(d, idx){
+      svg._pt.push(setTimeout(function(){ d.classList.add("pulse"); }, idx*step));
+      svg._pt.push(setTimeout(function(){ d.classList.remove("pulse"); }, idx*step + 340));
+    })(dots[i], i);
+  }
+}
+
+/* ---------- KTV 逐格高亮：跟住旋律一格格掃過歌詞 ---------- */
+function ktvSlots(step){
+  if(RM) return;
+  var slots = document.querySelectorAll("#g-lyric .slot");
+  for(var i=0;i<slots.length;i++){
+    (function(s, idx){
+      setTimeout(function(){ s.classList.add("ktv-on"); }, idx*step);
+      setTimeout(function(){ s.classList.remove("ktv-on"); }, idx*step + Math.max(300, step*0.92));
+    })(slots[i], i);
+  }
+}
+function ktvSing(){ ktvSlots(470); }
+function playMelodyUI(slow){
+  if(!G) return;
+  var midis = G.lv.slots.map(function(s){ return s.midi; });
+  playNotes(midis, slow);
+  pulseStaff(document.getElementById("g-staff"), slow ? 620 : 420);
+  ktvSlots(slow ? 620 : 420);
+}
+
+/* ---------- 升呢慶祝 ---------- */
+function celebrateRankUp(name){
+  var ov = document.getElementById("rankup");
+  if(ov){
+    document.getElementById("rankup-name").textContent = name;
+    ov.classList.add("show");
+    setTimeout(function(){ ov.classList.remove("show"); }, 2600);
+  }
+  if(RM) return;
+  fxInit(); if(!fxX) return;
+  var glyphs = ["♪","♫","★"];
+  for(var i=0;i<16;i++){
+    fxSpawn(glyphs[i%3], window.innerWidth/2 + (Math.random()-0.5)*180, window.innerHeight/2 + 10,
+      (Math.random()-0.5)*95, -(120 + Math.random()*150), -42,
+      21 + Math.random()*15, 1550 + Math.random()*500, 15);
+  }
+  fxRun();
+}
+</script>
+<script>
+"use strict";
+/* ============================================================
+   線上功能層（GitHub / Vercel API）：
+   全球排行榜 /api/leaderboard · 報錯 /api/report ·
+   每日一曲 /api/daily · 玩法統計 /api/stats
+   全部 fetch 都有 4 秒 timeout；伺服器未有／連唔到嗰陣
+   自動 fallback 返本地行為，唔會阻住玩遊戲。
+   ============================================================ */
+function fetchTO(url, opts, ms){
+  return new Promise(function(resolve, reject){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var done = false;
+    var to = setTimeout(function(){ if(done) return; done = true; if(ctrl){ try{ ctrl.abort(); }catch(e){} } reject(new Error("timeout")); }, ms || 4000);
+    var o = {}; if(opts){ for(var k in opts) o[k] = opts[k]; }
+    if(ctrl) o.signal = ctrl.signal;
+    fetch(url, o).then(function(r){ if(done) return; done = true; clearTimeout(to); resolve(r); },
+                       function(e){ if(done) return; done = true; clearTimeout(to); reject(e); });
+  });
+}
+function escHtml(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+
+/* ---------- 暱稱（記住第一次入嘅名） ---------- */
+var NICK_KEY = "yueyu-tianci-wang-nickname";
+function getNick(){ try{ return localStorage.getItem(NICK_KEY) || ""; }catch(e){ return ""; } }
+function setNick(n){ try{ localStorage.setItem(NICK_KEY, n); }catch(e){} }
+
+/* ---------- 全球排行榜 ---------- */
+function lbRowHtml(rank, name, score, isMe){
+  return '<div class="lb-row'+(isMe ? " me" : "")+'">'+
+    '<div class="lb-rank">'+rank+'</div>'+
+    '<div class="lb-name">'+escHtml(name)+(isMe ? ' <span class="lb-me-tag">（你）</span>' : "")+'</div>'+
+    '<div class="lb-score">'+score+' 分</div></div>';
+}
+function renderLocalBoard(){
+  var list = document.getElementById("lb-list");
+  var nick = getNick();
+  if(bestChallenge > 0){
+    list.innerHTML = lbRowHtml("—", nick || "你（未入暱稱）", bestChallenge, true);
+  } else {
+    list.innerHTML = '<p class="hint" style="margin-top:12px">你仲未玩過「詞人挑戰」——玩一次拎到分數，就會喺度見到自己嘅最佳成績。</p>';
+  }
+}
+function maybeShowNickForm(){
+  var form = document.getElementById("lb-nickform");
+  if(!getNick() && bestChallenge > 0){ form.classList.remove("hidden"); }
+  else { form.classList.add("hidden"); }
+}
+function loadLeaderboard(){
+  var status = document.getElementById("lb-status");
+  var list = document.getElementById("lb-list");
+  status.textContent = "載入緊全球排行榜…";
+  list.innerHTML = "";
+  maybeShowNickForm();
+  fetchTO("/api/leaderboard").then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(data){
+    var entries = (data && data.entries) || (Array.isArray(data) ? data : null);
+    if(!entries) throw new Error("bad shape");
+    entries = entries.filter(function(e){ return e && typeof e.score === "number"; })
+      .sort(function(a, b){ return b.score - a.score; }).slice(0, 50);
+    var nick = getNick();
+    if(entries.length){
+      status.textContent = "全球排行榜（頭 " + entries.length + " 名）· 以詞人挑戰最高分計";
+      list.innerHTML = entries.map(function(e, i){
+        return lbRowHtml(i + 1, e.name || "無名詞人", e.score, !!nick && e.name === nick);
+      }).join("");
+    } else {
+      status.textContent = "排行榜暫時未有人上榜——做第一個！以下係你自己嘅本地最佳成績：";
+      renderLocalBoard();
+    }
+    maybeShowNickForm();
+  }).catch(function(){
+    status.textContent = "暫時連唔到伺服器，排行榜未開住——以下只顯示你自己嘅本地最佳成績。";
+    renderLocalBoard();
+    maybeShowNickForm();
+  });
+}
+function submitScoreToServer(score){
+  var nick = getNick();
+  if(!nick || !(score > 0)) return;
+  fetchTO("/api/leaderboard", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: nick, score: score, date: todayStr() })
+  }).catch(function(){ /* 靜靜失敗，唔阻住玩 */ });
+}
+window.submitScoreToServer = submitScoreToServer;
+function openLeaderboard(){ show("view-leaderboard"); loadLeaderboard(); }
+document.getElementById("btn-leaderboard").addEventListener("click", openLeaderboard);
+document.getElementById("btn-lb-join").addEventListener("click", function(){
+  var inp = document.getElementById("lb-nick");
+  var msg = document.getElementById("lb-nickmsg");
+  var name = (inp.value || "").trim();
+  if(!name){ msg.textContent = "入返個暱稱先上到榜。"; inp.focus(); return; }
+  setNick(name);
+  msg.textContent = "記住咗你嘅暱稱「" + name + "」，而家幫你上榜…";
+  fetchTO("/api/leaderboard", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: name, score: bestChallenge, date: todayStr() })
+  }).then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    msg.textContent = "上榜成功！";
+    loadLeaderboard();
+  }).catch(function(){
+    msg.textContent = "暱稱已經記住咗，不過伺服器暫時未連到——下次玩完詞人挑戰會自動再試上榜。";
+    document.getElementById("lb-nickform").classList.add("hidden");
+    renderLocalBoard();
+  });
+});
+
+/* ---------- 報錯通道 ---------- */
+var reportSong = "";
+function openReport(){
+  reportSong = (typeof G !== "undefined" && G && G.lv) ? G.lv.song : "";
+  document.getElementById("rp-song").textContent = reportSong || "（未揀歌曲）";
+  var st = document.getElementById("rp-status");
+  st.textContent = ""; st.className = "rp-status";
+  document.getElementById("report-modal").classList.add("show");
+}
+function closeReport(){ document.getElementById("report-modal").classList.remove("show"); }
+document.getElementById("btn-report").addEventListener("click", openReport);
+document.getElementById("btn-report2").addEventListener("click", openReport);
+document.getElementById("btn-rp-cancel").addEventListener("click", closeReport);
+document.getElementById("report-modal").addEventListener("click", function(ev){ if(ev.target === this) closeReport(); });
+document.getElementById("btn-rp-send").addEventListener("click", function(){
+  var st = document.getElementById("rp-status");
+  var btn = this;
+  var payload = {
+    song: reportSong,
+    type: document.getElementById("rp-type").value,
+    note: (document.getElementById("rp-note").value || "").trim(),
+    date: todayStr()
+  };
+  btn.disabled = true;
+  st.className = "rp-status"; st.textContent = "送出緊…";
+  fetchTO("/api/report", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    st.className = "rp-status ok";
+    st.textContent = "多謝回報！已經送出，會跟進檢查。";
+    setTimeout(closeReport, 1400);
+  }).catch(function(){
+    st.className = "rp-status no";
+    st.textContent = "暫時未能連接伺服器，回報未送出——請遲啲再試。";
+  }).then(function(){ btn.disabled = false; });
+});
+
+/* ---------- 每日一曲：先試伺服器 ---------- */
+(function tryServerDaily(){
+  fetchTO("/api/daily").then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(d){
+    if(!d) return;
+    var idx = -1;
+    if(typeof d.index === "number") idx = d.index;
+    else if(typeof d.dailyIndex === "number") idx = d.dailyIndex;
+    else if(d.song){ for(var i = 0; i < DAILY.length; i++){ if(DAILY[i].song === d.song){ idx = i; break; } } }
+    if(idx >= 0 && idx < DAILY.length){
+      window.__dailyIdx = idx;
+      renderDaily();
+    }
+  }).catch(function(){ /* 用返本地日期輪換，乜都唔使做 */ });
+})();
+
+/* ---------- 玩法統計：攞唔到就隱藏 ---------- */
+(function loadApiStats(){
+  fetchTO("/api/stats").then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(d){
+    if(!d || typeof d.players !== "number") return;
+    var el = document.getElementById("api-stats");
+    el.textContent = "全球玩家 " + d.players + " 人 · 累計完成 " + (typeof d.completions === "number" ? d.completions : 0) + " 次";
+    el.classList.remove("hidden");
+  }).catch(function(){ /* 保持隱藏 */ });
+})();
+</script>
+  </body>
+</html>
